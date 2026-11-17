@@ -56,4 +56,4 @@
 
 [CV & ML projects](https://thippeswammy.github.io/#cv-ml) · [Robotics projects](https://thippeswammy.github.io/#robotics) · [More work](https://thippeswammy.github.io/#more-work) · [Every repository](https://thippeswammy.github.io/explorer.html)
 
-<sub>🔒 = private repository, code available on request. Generated from the same data as [thippeswammy.github.io](https://thippeswammy.github.io/).</sub>
+<sub>🔒 = private repository, code available on request.
