@@ -23,9 +23,9 @@
 | Project | What it does | |
 |---|---|---|
 | **[InfraStructer](https://thippeswammy.github.io/#infrastructer)** | Dashcam + phone GPS → road-sign map checked against OpenStreetMap. C++17, live at 10 Hz on a 4 GB laptop GPU, 2.3 m median ATE across 118 KITTI / nuScenes / Oxford / IDD drives. | 🔒 private |
-| **[AutoSegmentor](https://thippeswammy.github.io/#autosegmentor)** | SAM2 + CoTracker3 auto-labeling: annotate one frame, export YOLO detection, segmentation and pose datasets for the whole video. On PyPI. | [code](https://github.com/thippeswammy/AutoSegmentor) · [page](https://thippeswammy.github.io/AutoSegmentor/) |
+| **[AutoSegmentor](https://thippeswammy.github.io/#autosegmentor)** | SAM2 + CoTracker3 auto-labeling: annotate one frame, export YOLO detection, segmentation and pose datasets for the whole video. On PyPI. | [code](https://github.com/thippeswammy/AutoSegmentor) |
 | **[Drivable-Region & Object Perception for Indian Roads](https://thippeswammy.github.io/#adas-indian-roads)** | YOLOv8-Seg drivable-region and object perception for Indian roads, trained on a 45,000+ image dataset I built from 40 videos. | [code](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle) |
-| **[Vision-Based Odometry](https://thippeswammy.github.io/#vo-benchmark)** | IEEE DISCOVER 2026 paper & unified codebase: five monocular VO paradigms (ORB, LK Optical Flow, DPVO, DF-VO, ORB-SLAM) evaluated on KITTI and our new RTK-GNSS GITAM Campus dataset on Jetson Xavier NX (7.98 m best campus ATE). | [code](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [page](https://thippeswammy.github.io/Comparative-Visual-Odometry/) |
+| **[Vision-Based Odometry](https://thippeswammy.github.io/#vo-benchmark)** | IEEE DISCOVER 2026 paper & unified codebase: five monocular VO paradigms (ORB, LK Optical Flow, DPVO, DF-VO, ORB-SLAM) evaluated on KITTI and our new RTK-GNSS GITAM Campus dataset on Jetson Xavier NX (7.98 m best campus ATE). | [code](https://github.com/thippeswammy/Comparative-Visual-Odometry) |
 | **[Semantic Robot Perception](https://thippeswammy.github.io/#semantic-robot-perception)** | Modular 4-package ROS 2 Humble stack with YOLO-World open-vocabulary detection, pinhole Camera–LiDAR TF2 fusion, EMA-smoothed 3D semantic mapping, and Gazebo/Nav2 simulation. | 🔒 private |
 
 <p align="center">
@@ -64,4 +64,4 @@ Each of these repos has its own page with the write-up, figures and demos from t
 
 [CV & ML projects](https://thippeswammy.github.io/#cv-ml) · [Robotics projects](https://thippeswammy.github.io/#robotics) · [More work](https://thippeswammy.github.io/#more-work) · [Every repository](https://thippeswammy.github.io/explorer.html)
 
-<sub>🔒 = private repository, code available on request.<br>Where this comes from: the text, numbers and project list are generated from [data/portfolio.json](https://github.com/thippeswammy/thippeswammy.github.io/blob/master/data/portfolio.json) by [script/build_profile_readme.py](https://github.com/thippeswammy/thippeswammy.github.io/blob/master/script/build_profile_readme.py), the same data that drives [thippeswammy.github.io](https://thippeswammy.github.io/). Images and demos come from each project's own repository.</sub>
+<sub>🔒 = private repository, code available on request.</sub>
