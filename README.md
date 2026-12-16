@@ -33,6 +33,14 @@
   <a href="https://thippeswammy.github.io/#adas-indian-roads"><img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/HEAD/Model/RoadSeg/val_batch0_pred.jpg" alt="YOLOv8-Seg road segmentation predictions on a validation batch, including noisy and low-light augmented frames" width="49%"></a>
 </p>
 
+### 📘 Project pages
+
+Each of these repos has its own page with the write-up, figures and demos from that repo.
+
+- **CV & ML:** [LaneLinesDetection](https://thippeswammy.github.io/LaneLinesDetection/) · [FaceRecognition](https://thippeswammy.github.io/FaceRecognition/)
+- **Robotics:** [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [my_bot](https://thippeswammy.github.io/my_bot/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [3d_Mesh_robot](https://thippeswammy.github.io/3d_Mesh_robot/)
+- **More work:** [Arduino](https://thippeswammy.github.io/Arduino/) · [EceProject](https://thippeswammy.github.io/EceProject/)
+
 ### 🛠️ Tech stack
 
 <p>
