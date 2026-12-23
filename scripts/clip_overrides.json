@@ -1,0 +1,105 @@
+{
+  "_comment": "Optional visual framing overrides (crop/start/speed/label) for clips auto-discovered from thippeswammy.github.io/data/portfolio.json + github_live.json. Adding/enabling projects in portfolio.json automatically syncs them even without an override here.",
+  "spotlight_order": [
+    "autosegmentor",
+    "semantic-robot-perception",
+    "repo-droid-slam"
+  ],
+  "live_webp_ids": [
+    "autosegmentor",
+    "semantic-robot-perception",
+    "repo-droid-slam",
+    "adas-indian-roads",
+    "repo-gitam-campus-av",
+    "repo-lanemappingtool",
+    "repo-lanelinesdetection",
+    "repo-orb-slam3",
+    "repo-my-bot"
+  ],
+  "overrides": {
+    "autosegmentor": {
+      "short_label": "AutoSegmentor",
+      "category": "AUTO-LABELING",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/auto_segmenter/auto_segmenter_road.mp4",
+      "start": 24.5,
+      "speed": 1.35,
+      "crop": "iw:ih*0.92:0:ih*0.03"
+    },
+    "semantic-robot-perception": {
+      "short_label": "Semantic Robot",
+      "category": "ROS 2 · FUSION",
+      "local": "/home/thippeswamy/ws/thippeswamy/thippeswammy.github.io/assets/demos/semantic-robot-perception/semantic_robot_perception_timelapse.mp4",
+      "start": 21.0,
+      "speed": 1.4,
+      "crop": "iw*0.44:ih*0.76:iw*0.385:ih*0.11"
+    },
+    "repo-droid-slam": {
+      "short_label": "DROID-SLAM",
+      "category": "3D VISUAL SLAM",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/DROID-SLAM/Droid_map_kitti_9-2025-09-12_15.53.57.mp4",
+      "start": 23.5,
+      "speed": 1.3,
+      "crop": "iw*0.60:ih*0.78:iw*0.235:ih*0.07"
+    },
+    "adas-indian-roads": {
+      "short_label": "Indian Road ADAS",
+      "category": "DRIVABLE SPACE",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/road_segmentation/road_segmentation.mp4",
+      "start": 2.0,
+      "speed": 1.3,
+      "crop": ""
+    },
+    "repo-gitam-campus-av": {
+      "short_label": "GITAM-Campus-AV",
+      "category": "MULTI-SENSOR AV",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/ROS-Bag/ROS_Bag_Demo_2025-10-31_18-30-24.mp4",
+      "start": 10.5,
+      "speed": 1.35,
+      "crop": "iw*0.98:ih*0.71:iw*0.01:ih*0.21"
+    },
+    "repo-lanemappingtool": {
+      "short_label": "LaneMappingTool",
+      "category": "LANE GRAPH UI",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/Lane-Mapping/Lane_Mapping_Tool_GITAM_v3.mp4",
+      "start": 20.5,
+      "speed": 1.3,
+      "crop": "iw*0.96:ih*0.88:iw*0.02:ih*0.05"
+    },
+    "repo-lanelinesdetection": {
+      "short_label": "LaneLinesDetection",
+      "category": "LANE PERCEPTION",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/lane_lines_detection/04-hybridnets-multitask-onnx/hybridnets_forest_multipanel.mp4",
+      "start": 2.0,
+      "speed": 1.25,
+      "crop": ""
+    },
+    "repo-orb-slam3": {
+      "short_label": "ORB-SLAM3",
+      "category": "VISUAL SLAM",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/ORB-SLAM/ORB_SLAM_GITAM_Data_03.webm",
+      "start": 62.0,
+      "speed": 2.0,
+      "crop": ""
+    },
+    "repo-my-bot": {
+      "short_label": "my_bot",
+      "category": "ROS 2 GAZEBO",
+      "local": "/home/thippeswamy/Downloads/project_organized/project_demos/Robot-Simulation/robot_simulation.webm",
+      "start": 24.0,
+      "speed": 1.35,
+      "crop": ""
+    },
+    "repo-rtab-ws": {
+      "short_label": "RTAB-Map",
+      "category": "3D LIDAR-VISUAL"
+    },
+    "repo-mbd-dspace": {
+      "short_label": "MBD-dSPACE",
+      "category": "HIL / SIMULINK"
+    },
+    "repo-early-java-projects-20": {
+      "short_label": "Java Arcade (~20)",
+      "category": "JAVA GUI GAMES"
+    }
+  }
+}
