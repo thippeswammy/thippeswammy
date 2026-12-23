@@ -1,67 +1,80 @@
-<h1 align="center">Hi, I'm Thippeswamy K.S. 👋</h1>
-<p align="center"><b>AI, Computer Vision & Robotics Engineer</b> · Spatial Intelligence · Embodied AI · Autonomous Systems</p>
 <p align="center">
-  <a href="https://thippeswammy.github.io/"><img src="https://img.shields.io/badge/Portfolio-thippeswammy.github.io-6366f1?style=flat-square" alt="Portfolio"></a>
+<a href="https://thippeswammy.github.io/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svg/hero-light.svg">
+  <img src="assets/svg/hero-dark.svg" alt="Thippeswamy K.S. — Computer Vision, Machine Learning &amp; Robotics Software Engineer" width="100%">
+</picture>
+</a>
+</p>
+
+<p align="center">
+  <a href="https://thippeswammy.github.io/"><img src="https://img.shields.io/badge/Portfolio-thippeswammy.github.io-f59e0b?style=flat-square" alt="Portfolio"></a>
+  <a href="https://thippeswammy.github.io/assets/THIPPESWAMY_KS_CV.pdf"><img src="https://img.shields.io/badge/Resume-Download%20PDF-fb7185?style=flat-square" alt="Resume"></a>
   <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K.S.-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-06b6d4?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://thippeswammy.github.io/assets/THIPPESWAMY_KS_CV.pdf"><img src="https://img.shields.io/badge/Resume-PDF-a855f7?style=flat-square" alt="Resume"></a>
+  <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-0b0e1e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-<p align="center"><i>Giving machines a true understanding of the world—so smarter robots can make life better and easier.</i></p>
+### About Me
 
-### About me
+I'm **Thippeswamy K.S.** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.
 
-- 🔭 **Now:** Junior Robotics Engineer at Virya Autonomous Technologies (Sep 2025 – Present)
-- 🧠 **Focus:** giving machines real-world spatial intelligence—computer vision, deep learning, sensor fusion, visual odometry, SLAM & autonomous robotics
-- 🚀 **Ship:** end-to-end intelligent systems from data and training to real-time deployment with PyTorch, TensorRT, C++ and ROS 2
-- 📄 **Research:** [Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms](https://thippeswammy.github.io/#publication) · *2026 IEEE DISCOVER, Puttur*
-- 🎓 **Education:** B.Tech, Electronics & Communication Engineering, GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10
-- 🎯 **Looking for:** AI, Computer Vision, Machine Learning, and Autonomous Robotics roles or collaborations
+I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.
 
-### ⭐ Featured work
+---
 
-| Project | What it does | |
-|---|---|---|
-| **[InfraStructer](https://thippeswammy.github.io/#infrastructer)** | Dashcam + phone GPS → road-sign map checked against OpenStreetMap. C++17, live at 10 Hz on a 4 GB laptop GPU, 2.3 m median ATE across 118 KITTI / nuScenes / Oxford / IDD drives. | 🔒 private |
-| **[AutoSegmentor](https://thippeswammy.github.io/#autosegmentor)** | SAM2 + CoTracker3 auto-labeling: annotate one frame, export YOLO detection, segmentation and pose datasets for the whole video. On PyPI. | [code](https://github.com/thippeswammy/AutoSegmentor) |
-| **[Drivable-Region & Object Perception for Indian Roads](https://thippeswammy.github.io/#adas-indian-roads)** | YOLOv8-Seg drivable-region and object perception for Indian roads, trained on a 45,000+ image dataset I built from 40 videos. | [code](https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle) |
-| **[Vision-Based Odometry](https://thippeswammy.github.io/#vo-benchmark)** | IEEE DISCOVER 2026 paper & unified codebase: five monocular VO paradigms (ORB, LK Optical Flow, DPVO, DF-VO, ORB-SLAM) evaluated on KITTI and our new RTK-GNSS GITAM Campus dataset on Jetson Xavier NX (7.98 m best campus ATE). | [code](https://github.com/thippeswammy/Comparative-Visual-Odometry) |
-| **[Semantic Robot Perception](https://thippeswammy.github.io/#semantic-robot-perception)** | Modular 4-package ROS 2 Humble stack with YOLO-World open-vocabulary detection, pinhole Camera–LiDAR TF2 fusion, EMA-smoothed 3D semantic mapping, and Gazebo/Nav2 simulation. | 🔒 private |
+### Systems in Motion
 
 <p align="center">
-  <a href="https://thippeswammy.github.io/#autosegmentor"><img src="https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/road_poster.jpg" alt="AutoSegmentor propagating instance masks for road, vehicles and riders across an Indian street video" width="49%"></a>
-  <a href="https://thippeswammy.github.io/#adas-indian-roads"><img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/HEAD/Model/RoadSeg/val_batch0_pred.jpg" alt="YOLOv8-Seg road segmentation predictions on a validation batch, including noisy and low-light augmented frames" width="49%"></a>
+  <a href="https://thippeswammy.github.io/#cv-ml">
+    <img src="assets/clips/spotlight_reel.webp" alt="Rolling 3-slot spotlight showcase of computer vision, 3D SLAM, ROS 2 perception, and robotics software demos" width="100%">
+  </a>
 </p>
 
-### 📘 Project pages
+<p align="center">
+  <a href="https://thippeswammy.github.io/?open=details#autosegmentor"><img src="https://img.shields.io/badge/01-%E2%96%B6%20AutoSegmentor-0b0e1e?style=for-the-badge&labelColor=f59e0b" alt="Open AutoSegmentor demo and details"></a>
+  <a href="https://thippeswammy.github.io/?open=details#repo-droid-slam"><img src="https://img.shields.io/badge/02-%E2%96%B6%20DROID--SLAM-0b0e1e?style=for-the-badge&labelColor=fb7185" alt="Open DROID-SLAM demo and details"></a>
+  <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="https://img.shields.io/badge/03-%E2%96%B6%20Semantic%20Robot-0b0e1e?style=for-the-badge&labelColor=f97316" alt="Open Semantic Robot demo and details"></a>
+  <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="https://img.shields.io/badge/04-%E2%96%B6%20Indian%20Road%20ADAS-0b0e1e?style=for-the-badge&labelColor=f59e0b" alt="Open Indian Road ADAS demo and details"></a>
+  <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="https://img.shields.io/badge/05-%E2%96%B6%20GITAM--Campus--AV-0b0e1e?style=for-the-badge&labelColor=fb7185" alt="Open GITAM-Campus-AV demo and details"></a>
+  <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="https://img.shields.io/badge/06-%E2%96%B6%20LaneMappingTool-0b0e1e?style=for-the-badge&labelColor=f97316" alt="Open LaneMappingTool demo and details"></a>
+</p>
 
-Each of these repos has its own page with the write-up, figures and demos from that repo.
+<p align="center"><sub>Click any project above to jump directly to its <b>full HD demo, architecture &amp; write-up</b> on <a href="https://thippeswammy.github.io/">thippeswammy.github.io</a>.</sub></p>
 
+---
+
+### What I Work On & Enjoy Building
+
+- **Computer Vision & Machine Learning** — Object detection, drivable-road and instance segmentation, multi-object tracking with appearance re-ID, monocular depth estimation, open-vocabulary detection (`YOLO-World`), and synthetic/auto-labeled data pipelines built for real-world traffic and indoor scenes ([Indian Road ADAS](https://thippeswammy.github.io/?open=details#adas-indian-roads), [LaneLinesDetection](https://thippeswammy.github.io/?open=details#repo-lanelinesdetection), [SceneComposer](https://thippeswammy.github.io/?open=details#repo-scenecomposer), [ZED 2i Stereo](https://thippeswammy.github.io/?open=details#repo-zed2i)).
+- **Robotics Software, 3D Perception & SLAM** — Writing modular **ROS 2** stacks, classical and deep monocular/stereo/RGB-D & LiDAR-visual SLAM (`ORB-SLAM3`, `DROID-SLAM`, `RTAB-Map + SuperPoint/SuperGlue`), pose-graph optimization (`GTSAM`), camera–LiDAR TF2 fusion, and 3D uneven-terrain navigation ([Semantic Robot Perception](https://thippeswammy.github.io/?open=details#semantic-robot-perception), [IEEE VO Benchmark](https://thippeswammy.github.io/?open=details#vo-benchmark), [DROID-SLAM](https://thippeswammy.github.io/?open=details#repo-droid-slam), [ORB-SLAM3](https://thippeswammy.github.io/?open=details#repo-orb-slam3), [RTAB-Map](https://thippeswammy.github.io/?open=details#repo-rtab-ws), [3D Mesh Nav](https://thippeswammy.github.io/?open=details#repo-sdf-to-nav-mesh)).
+- **High-Performance Systems & Real-Time Deployment** — Bridging research code and production speed: converting Python/ROS prototypes into multi-threaded **C++17, LibTorch, ONNX, CUDA, and TensorRT FP16** pipelines profiled on laptops and ARM64 NVIDIA Jetson hardware, backed by reproducible multi-dataset evaluation harnesses.
+- **Developer Tools, Apps & AI Software** — I love building practical software around ML and robotics, not just models: a PyPI SAM2 + CoTracker3 video auto-labeling desktop app ([AutoSegmentor](https://thippeswammy.github.io/?open=details#autosegmentor)), a React + Flask B-spline lane-graph editor ([LaneMappingTool](https://thippeswammy.github.io/?open=details#repo-lanemappingtool)), a pure C11 zero-ROS dataset API & web viewer ([GITAM-Campus-AV](https://thippeswammy.github.io/?open=details#repo-gitam-campus-av)), a Kotlin Android synchronized camera/IMU/GNSS recorder ([phone-sensor-recorder](https://github.com/thippeswammy/phone-sensor-recorder)), a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem](https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem)), and automotive simulation/HIL workflows ([MBD-dSPACE](https://thippeswammy.github.io/?open=details#repo-mbd-dspace)).
+
+### Tech Stack
+
+<p align="center">
+<a href="https://thippeswammy.github.io/#skills">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svg/stack-light.svg">
+  <img src="assets/svg/stack-dark.svg" alt="Defined 5-layer tech stack across Languages, CV/ML, Robotics/3D, Acceleration/Sensors, and Software/Apps" width="100%">
+</picture>
+</a>
+</p>
+
+### Research & Portfolio
+
+> **Publication:** [*Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms*](https://thippeswammy.github.io/#publication) — **2026 IEEE DISCOVER** · [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11766505/) · [Paper Codebase](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [GITAM-Campus-AV Dataset](https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV)
+
+<details>
+<summary><b>Explore full portfolio sections &amp; standalone project pages</b></summary>
+
+- **Portfolio Sections:** [CV &amp; ML](https://thippeswammy.github.io/#cv-ml) · [Robotics](https://thippeswammy.github.io/#robotics) · [Experience](https://thippeswammy.github.io/#experience) · [More Work](https://thippeswammy.github.io/#more-work) · [GitHub Activity Hub](https://thippeswammy.github.io/#activity) · [Every Repository Explorer](https://thippeswammy.github.io/explorer.html)
 - **CV & ML:** [LaneLinesDetection](https://thippeswammy.github.io/LaneLinesDetection/) · [FaceRecognition](https://thippeswammy.github.io/FaceRecognition/)
-- **Robotics:** [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [my_bot](https://thippeswammy.github.io/my_bot/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [3d_Mesh_robot](https://thippeswammy.github.io/3d_Mesh_robot/)
+- **Robotics:** [my_bot](https://thippeswammy.github.io/my_bot/) · [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [3d_Mesh_robot](https://thippeswammy.github.io/3d_Mesh_robot/)
 - **More work:** [Arduino](https://thippeswammy.github.io/Arduino/) · [EceProject](https://thippeswammy.github.io/EceProject/)
 
-### 🛠️ Tech stack
+</details>
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT">
-  <img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA">
-  <img src="https://img.shields.io/badge/ONNX-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX">
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV">
-  <img src="https://img.shields.io/badge/YOLO-111F68?style=flat-square" alt="YOLO">
-  <img src="https://img.shields.io/badge/ROS%202-22314E?style=flat-square&logo=ros&logoColor=white" alt="ROS 2">
-  <img src="https://img.shields.io/badge/Open3D-3d8bfd?style=flat-square" alt="Open3D">
-  <img src="https://img.shields.io/badge/GTSAM-4b5563?style=flat-square" alt="GTSAM">
-  <img src="https://img.shields.io/badge/Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Jetson">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=white" alt="Linux">
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
-</p>
-
-### 🗂️ Explore
-
-[CV & ML projects](https://thippeswammy.github.io/#cv-ml) · [Robotics projects](https://thippeswammy.github.io/#robotics) · [More work](https://thippeswammy.github.io/#more-work) · [Every repository](https://thippeswammy.github.io/explorer.html)
-
-<sub>🔒 = private repository, code available on request.</sub>
+<sub>Always open to Computer Vision, Machine Learning, Robotics Software, and AI Systems collaborations — reach out via <a href="https://thippeswammy.github.io/#contact">thippeswammy.github.io</a> or <a href="mailto:thippeswamy636408@gmail.com">email</a>.</sub>
