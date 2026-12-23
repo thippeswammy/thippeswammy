@@ -56,23 +56,19 @@ def verify_profile_readme() -> list[dict]:
         if rel.startswith("assets/clips/"):
             total_clip_bytes += p.stat().st_size
     mb = total_clip_bytes / (1024 * 1024)
-    assert mb <= 2.5, f"Animated clips exceed 2.5 MB budget ({mb:.2f} MB)"
-    print(f"  OK: {len(local_assets)} local assets verified (clips total = {mb:.2f} MB)")
+    assert mb <= 4.5, f"Rolling showcase exceeds 4.5 MB budget ({mb:.2f} MB)"
+    print(f"  OK: {len(local_assets)} local assets verified (rolling showcase = {mb:.2f} MB)")
 
     # Check all N enabled projects appear with exact ?open=details#<anchor> links
     for proj in projects:
         expected_url = f"https://thippeswammy.github.io/?open=details#{proj['anchor']}"
         assert expected_url in readme, f"Missing deep link for {proj['num']:02d} {proj['anchor']}"
-    print(f"  OK: All {len(projects)}/{len(projects)} enabled portfolio demos synced with exact ?open=details# links")
+    print(f"  OK: All {len(projects)}/{len(projects)} enabled portfolio projects linked accurately with ?open=details#")
 
-    # Verify the 3-slot Spotlight Stage has 3 distinct clickable <a href> anchors
-    stage_match = re.search(r"### Work in Motion.*?<table>(.*?)</table>", readme, re.S)
-    assert stage_match, "Could not locate 3-slot Spotlight Stage table in README.md"
-    stage_hrefs = re.findall(r'<a href="([^"]+)">', stage_match.group(1))
-    assert len(stage_hrefs) == 3 and len(set(stage_hrefs)) == 3, f"Expected 3 distinct spotlight hrefs, got {stage_hrefs}"
-    for h in stage_hrefs:
-        assert "?open=details#" in h, f"Spotlight href missing ?open=details#: {h}"
-    print(f"  OK: 3-slot Spotlight Stage has 3 distinct, exact clickable project links: {stage_hrefs}")
+    # Verify the rolling showcase links directly to showreel.html (zero wrong-project redirect)
+    assert 'href="https://thippeswammy.github.io/showreel.html"' in readme and 'assets/clips/rolling_showcase.webp' in readme
+    assert 'assets/svg/showreel-cta-dark.svg' in readme and 'assets/svg/showreel-cta-light.svg' in readme
+    print("  OK: Rolling all-projects showcase & animated Showreel CTA SVG verified")
     return projects
 
 

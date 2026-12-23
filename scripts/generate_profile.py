@@ -224,6 +224,69 @@ def render_stack_svg(theme_name: str, mode: str) -> str:
 """
 
 
+def render_showreel_cta_svg(theme_name: str, mode: str) -> str:
+    """Animated dark/light interactive-style transport CTA bar matching portfolio tokens."""
+    t = get_svg_palette(theme_name, mode)
+    W, H = 920, 56
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Open Interactive Showreel to browse, switch, and replay every project">
+  <defs>
+    <linearGradient id="c-bg-{mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['card']}"/>
+      <stop offset="50%" stop-color="{t['bg2']}"/>
+      <stop offset="100%" stop-color="{t['card']}"/>
+    </linearGradient>
+    <linearGradient id="c-grad-{mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['accent']}"/>
+      <stop offset="100%" stop-color="{t['accent2']}"/>
+    </linearGradient>
+    <clipPath id="c-clip-{mode}">
+      <rect width="{W}" height="{H}" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .font-h {{ font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }}
+    .font-m {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    @keyframes pulseRing {{
+      0%, 100% {{ opacity: 0.9; transform: scale(1); }}
+      50% {{ opacity: 0.35; transform: scale(1.22); }}
+    }}
+    @keyframes scanBar {{
+      0% {{ transform: translateX(-180px); opacity: 0; }}
+      20% {{ opacity: 0.85; }}
+      80% {{ opacity: 0.85; }}
+      100% {{ transform: translateX(920px); opacity: 0; }}
+    }}
+    .scan {{ animation: scanBar 5.5s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#c-clip-{mode})">
+    <rect width="{W}" height="{H}" fill="url(#c-bg-{mode})"/>
+    <rect class="scan" x="0" y="0" width="160" height="2.5" fill="url(#c-grad-{mode})"/>
+
+    <!-- Left decorative transport controls pill -->
+    <g transform="translate(18, 12)">
+      <rect x="0" y="0" width="114" height="32" rx="16" fill="{t['pill_bg']}" stroke="{t['border_hi']}" stroke-width="1"/>
+      <text x="19" y="21" text-anchor="middle" class="font-m" font-size="14" font-weight="700" fill="{t['muted']}">‹</text>
+      <text x="45" y="20" text-anchor="middle" class="font-m" font-size="12" font-weight="700" fill="{t['muted']}">↺</text>
+      <circle cx="71" cy="16" r="10" fill="url(#c-grad-{mode})"/>
+      <polygon points="68.5,11.8 76,16 68.5,20.2" fill="#06060f"/>
+      <text x="96" y="21" text-anchor="middle" class="font-m" font-size="14" font-weight="700" fill="{t['muted']}">›</text>
+    </g>
+
+    <!-- Center message -->
+    <text x="150" y="26" class="font-h" font-size="14.5" font-weight="700" fill="{t['text']}">Explore Interactive Showreel</text>
+    <text x="150" y="42" class="font-m" font-size="10.2" fill="{t['muted']}">Switch projects · Replay demos · Filter by area · Jump straight into full write-ups</text>
+
+    <!-- Right CTA pill -->
+    <g transform="translate(744, 12)">
+      <rect x="0" y="0" width="158" height="32" rx="16" fill="url(#c-grad-{mode})"/>
+      <text x="79" y="20.5" text-anchor="middle" class="font-h" font-size="12.5" font-weight="700" fill="#06060f">Watch &amp; Explore ↗</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{t['border_hi']}" stroke-width="1"/>
+</svg>
+"""
+
+
 def picture_tag(name: str, alt: str, href: str = "") -> str:
     pic = (
         f'<picture>\n'
@@ -292,49 +355,13 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
     email = prof.get("email", "thippeswamy636408@gmail.com")
     resume = SITE + prof.get("resume", "assets/THIPPESWAMY_KS_CV.pdf")
 
-    ov_doc = json.loads(OVERRIDES_JSON.read_text(encoding="utf-8")) if OVERRIDES_JSON.exists() else {}
-    spot_ids = ov_doc.get("spotlight_order") or []
-    by_anchor = {p["anchor"]: p for p in projects}
-    spotlight = [by_anchor[aid] for aid in spot_ids if aid in by_anchor]
-    for p in projects:
-        if len(spotlight) >= 3:
-            break
-        if p not in spotlight:
-            spotlight.append(p)
-    spot_set = {p["anchor"] for p in spotlight}
-    rest = [p for p in projects if p["anchor"] not in spot_set]
-
-    # 3-Column Asymmetric Spotlight Stage inside a single centered row:
-    # Left (26%) · Center Spotlight (48%) · Right (26%)
-    # Every clip is its OWN independent <a href> -> 100% accurate click-to-project navigation!
-    widths = ["26%", "48%", "26%"]
-    stage_cells = []
-    for proj, w in zip(spotlight, widths):
-        src = clip_img_src(proj)
-        href = detail_url(proj["anchor"])
-        alt = f"{proj['num']:02d} {proj['title']} — click to open full HD demo & details"
-        stage_cells.append(
-            f'    <td width="{w}" align="center" valign="middle">\n'
-            f'      <a href="{href}"><img src="{src}" alt="{esc(alt)}" width="100%"></a>\n'
-            f'    </td>'
-        )
-    stage_table = "<table>\n  <tr>\n" + "\n".join(stage_cells) + "\n  </tr>\n</table>"
-
-    # Clean, inviting Showreel CTA button
-    showreel_cta = (
-        f'<a href="{SHOWREEL_URL}">'
-        f'<img src="https://img.shields.io/badge/{quote("▶  INTERACTIVE SHOWREEL", safe="")}-'
-        f'{quote("BROWSE & WATCH ALL PROJECTS ↗", safe="")}-{acc_cycle[0].lstrip("#")}'
-        f'?style=for-the-badge&labelColor=0b0e1e" alt="Explore the interactive showreel and watch all projects"></a>'
-    )
-
-    # Expandable native GitHub <details> visual gallery for remaining projects
+    # Expandable native GitHub <details> visual gallery for ALL projects (direct 100%-accurate links)
     gallery_rows = []
-    for i in range(0, len(rest), 3):
-        chunk = rest[i : i + 3]
+    for i in range(0, len(projects), 3):
+        chunk = projects[i : i + 3]
         cells = []
         for p in chunk:
-            src = clip_img_src(p)
+            src = p.get("poster_url") or ""
             d_href = detail_url(p["anchor"])
             r_href = showreel_url(p["anchor"])
             cells.append(
@@ -372,13 +399,16 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         "I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.\n",
         "---\n",
         "### Work in Motion\n",
-        stage_table + "\n",
         '<p align="center">',
-        f"  {showreel_cta}",
+        f'  <a href="{SHOWREEL_URL}">',
+        '    <img src="assets/clips/rolling_showcase.webp" alt="Rolling 3-slot showcase across all computer vision, robotics, and software projects — click to open interactive showreel" width="100%">',
+        "  </a>",
         "</p>\n",
-        f'<p align="center"><sub>Click any preview above to open the project, or visit the <a href="{SHOWREEL_URL}"><b>Showreel</b></a> to browse, replay, and explore every build.</sub></p>\n',
+        '<p align="center">',
+        picture_tag("showreel-cta", "Explore Interactive Showreel — Switch projects, replay demos, and jump into full write-ups", SHOWREEL_URL),
+        "</p>\n",
         "<details>",
-        "<summary><b>Explore more projects &amp; previews</b></summary>\n",
+        "<summary><b>Browse individual projects directly</b></summary>\n",
         "  <table>",
         *gallery_rows,
         "  </table>\n",
@@ -448,8 +478,9 @@ def main() -> None:
     SVG_DIR.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):
         (SVG_DIR / f"hero-{mode}.svg").write_text(render_hero_svg(theme_name, mode), encoding="utf-8")
+        (SVG_DIR / f"showreel-cta-{mode}.svg").write_text(render_showreel_cta_svg(theme_name, mode), encoding="utf-8")
         (SVG_DIR / f"stack-{mode}.svg").write_text(render_stack_svg(theme_name, mode), encoding="utf-8")
-    print(f"Generated 4 dark/light SVGs in {SVG_DIR} (theme={theme_name})")
+    print(f"Generated 6 dark/light SVGs in {SVG_DIR} (theme={theme_name})")
 
     projects = discover_enabled_video_projects()
     portfolio = json.loads(PORTFOLIO_JSON.read_text(encoding="utf-8")) if PORTFOLIO_JSON.exists() else None

@@ -26,55 +26,65 @@ I care most about software that holds up outside clean benchmarks: training perc
 
 ### Work in Motion
 
-<table>
-  <tr>
-    <td width="26%" align="center" valign="middle">
-      <a href="https://thippeswammy.github.io/?open=details#autosegmentor"><img src="assets/clips/autosegmentor.webp" alt="01 AutoSegmentor — click to open full HD demo &amp; details" width="100%"></a>
-    </td>
-    <td width="48%" align="center" valign="middle">
-      <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="assets/clips/semantic-robot-perception.webp" alt="06 Semantic Robot Perception — click to open full HD demo &amp; details" width="100%"></a>
-    </td>
-    <td width="26%" align="center" valign="middle">
-      <a href="https://thippeswammy.github.io/?open=details#repo-droid-slam"><img src="assets/clips/repo-droid-slam.webp" alt="08 DROID_slam — click to open full HD demo &amp; details" width="100%"></a>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20INTERACTIVE%20SHOWREEL-BROWSE%20%26%20WATCH%20ALL%20PROJECTS%20%E2%86%97-f59e0b?style=for-the-badge&labelColor=0b0e1e" alt="Explore the interactive showreel and watch all projects"></a>
+  <a href="https://thippeswammy.github.io/showreel.html">
+    <img src="assets/clips/rolling_showcase.webp" alt="Rolling 3-slot showcase across all computer vision, robotics, and software projects — click to open interactive showreel" width="100%">
+  </a>
 </p>
 
-<p align="center"><sub>Click any preview above to open the project, or visit the <a href="https://thippeswammy.github.io/showreel.html"><b>Showreel</b></a> to browse, replay, and explore every build.</sub></p>
+<p align="center">
+<a href="https://thippeswammy.github.io/showreel.html">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/showreel-cta-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/svg/showreel-cta-light.svg">
+  <img src="assets/svg/showreel-cta-dark.svg" alt="Explore Interactive Showreel — Switch projects, replay demos, and jump into full write-ups" width="100%">
+</picture>
+</a>
+</p>
 
 <details>
-<summary><b>Explore more projects &amp; previews</b></summary>
+<summary><b>Browse individual projects directly</b></summary>
 
   <table>
     <tr>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="assets/clips/adas-indian-roads.webp" alt="Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#autosegmentor"><img src="https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/road_poster.webp" alt="AutoSegmentor" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#autosegmentor">AutoSegmentor</a></b> · <a href="https://thippeswammy.github.io/showreel.html#autosegmentor">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp" alt="Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#adas-indian-roads">Indian Road ADAS</a></b> · <a href="https://thippeswammy.github.io/showreel.html#adas-indian-roads">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection"><img src="assets/clips/repo-lanelinesdetection.webp" alt="LaneLinesDetection" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection"><img src="https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_city_driving.poster.webp" alt="LaneLinesDetection" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection">LaneLinesDetection</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanelinesdetection">Watch ▶</a></sub>
       </td>
+    </tr>
+    <tr>
       <td width="33%" align="center" valign="top">
         <a href="https://thippeswammy.github.io/?open=details#repo-zed2i"><img src="https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_capture.poster.webp" alt="ZED2i" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-zed2i">ZED2i</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-zed2i">Watch ▶</a></sub>
       </td>
-    </tr>
-    <tr>
       <td width="33%" align="center" valign="top">
         <a href="https://thippeswammy.github.io/?open=details#repo-facerecognition"><img src="https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp" alt="FaceRecognition" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-facerecognition">FaceRecognition</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-facerecognition">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="assets/clips/repo-gitam-campus-av.webp" alt="GITAM-Campus-AV" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="https://thippeswammy.github.io/assets/demos/semantic-robot-perception/semantic_robot_perception_timelapse.poster.webp" alt="Semantic Robot Perception" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception">Semantic Robot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#semantic-robot-perception">Watch ▶</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.poster.webp" alt="GITAM-Campus-AV" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av">GITAM-Campus-AV</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-gitam-campus-av">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3"><img src="assets/clips/repo-orb-slam3.webp" alt="ORB_SLAM3" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-droid-slam"><img src="https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_gitam_map.poster.webp" alt="DROID_slam" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-droid-slam">DROID-SLAM</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-droid-slam">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3"><img src="https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_outdoor_loop_timelapse.poster.webp" alt="ORB_SLAM3" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3">ORB-SLAM3</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-orb-slam3">Watch ▶</a></sub>
       </td>
     </tr>
@@ -84,11 +94,11 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws">RTAB-Map</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-rtab-ws">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="assets/clips/repo-my-bot.webp" alt="my_bot" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp" alt="my_bot" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-my-bot">my_bot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-my-bot">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="assets/clips/repo-lanemappingtool.webp" alt="LaneMappingTool" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_mapping_tool_v3.poster.webp" alt="LaneMappingTool" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool">LaneMappingTool</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanemappingtool">Watch ▶</a></sub>
       </td>
     </tr>
