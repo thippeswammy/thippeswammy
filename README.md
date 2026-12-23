@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://thippeswammy.github.io/"><img src="https://img.shields.io/badge/Portfolio-thippeswammy.github.io-f59e0b?style=flat-square" alt="Portfolio"></a>
-  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/Interactive%20Showreel-17%20Demos-f97316?style=flat-square" alt="Interactive Showreel"></a>
+  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/Showreel-Watch%20Live-f97316?style=flat-square" alt="Showreel"></a>
   <a href="https://thippeswammy.github.io/assets/THIPPESWAMY_KS_CV.pdf"><img src="https://img.shields.io/badge/Resume-Download%20PDF-fb7185?style=flat-square" alt="Resume"></a>
   <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K.S.-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-0b0e1e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
@@ -24,7 +24,7 @@ I care most about software that holds up outside clean benchmarks: training perc
 
 ---
 
-### Systems in Motion (17 Synced Demos)
+### Work in Motion
 
 <table>
   <tr>
@@ -41,99 +41,79 @@ I care most about software that holds up outside clean benchmarks: training perc
 </table>
 
 <p align="center">
-  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/%E2%97%80%20%20%E2%96%B6%20%20%E2%86%BA%20%20INTERACTIVE%20COVERFLOW-PLAY%20ALL%2017%20ENABLED%20DEMOS%20%E2%86%97-f59e0b?style=for-the-badge&labelColor=0b0e1e" alt="Launch Interactive 3-Slot Coverflow Player with Left, Right, Replay and 1 to 17 controls"></a>
+  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20INTERACTIVE%20SHOWREEL-BROWSE%20%26%20WATCH%20ALL%20PROJECTS%20%E2%86%97-f59e0b?style=for-the-badge&labelColor=0b0e1e" alt="Explore the interactive showreel and watch all projects"></a>
 </p>
 
-<p align="center"><sub>Click <b>any clip above</b> to jump directly to that exact project's HD demo &amp; details, or launch the <a href="https://thippeswammy.github.io/showreel.html"><b>Interactive Coverflow Player</b></a> for Left/Right switching, Replay, and 01–17 controls.</sub></p>
-
-<p align="center">
-  <a href="https://thippeswammy.github.io/?open=details#autosegmentor"><img src="https://img.shields.io/badge/01-AutoSegmentor-0b0e1e?style=flat-square&labelColor=f59e0b" alt="01 — Open AutoSegmentor demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="https://img.shields.io/badge/02-Indian%20Road%20ADAS-0b0e1e?style=flat-square&labelColor=fb7185" alt="02 — Open Indian Road ADAS demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection"><img src="https://img.shields.io/badge/03-LaneLinesDetection-0b0e1e?style=flat-square&labelColor=f97316" alt="03 — Open LaneLinesDetection demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-zed2i"><img src="https://img.shields.io/badge/04-ZED2i-0b0e1e?style=flat-square&labelColor=f59e0b" alt="04 — Open ZED2i demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-facerecognition"><img src="https://img.shields.io/badge/05-FaceRecognition-0b0e1e?style=flat-square&labelColor=fb7185" alt="05 — Open FaceRecognition demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="https://img.shields.io/badge/06-Semantic%20Robot-0b0e1e?style=flat-square&labelColor=f97316" alt="06 — Open Semantic Robot demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="https://img.shields.io/badge/07-GITAM--Campus--AV-0b0e1e?style=flat-square&labelColor=f59e0b" alt="07 — Open GITAM-Campus-AV demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-droid-slam"><img src="https://img.shields.io/badge/08-DROID--SLAM-0b0e1e?style=flat-square&labelColor=fb7185" alt="08 — Open DROID-SLAM demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3"><img src="https://img.shields.io/badge/09-ORB--SLAM3-0b0e1e?style=flat-square&labelColor=f97316" alt="09 — Open ORB-SLAM3 demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws"><img src="https://img.shields.io/badge/10-RTAB--Map-0b0e1e?style=flat-square&labelColor=f59e0b" alt="10 — Open RTAB-Map demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="https://img.shields.io/badge/11-my_bot-0b0e1e?style=flat-square&labelColor=fb7185" alt="11 — Open my_bot demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="https://img.shields.io/badge/12-LaneMappingTool-0b0e1e?style=flat-square&labelColor=f97316" alt="12 — Open LaneMappingTool demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-carla"><img src="https://img.shields.io/badge/13-Carla-0b0e1e?style=flat-square&labelColor=f59e0b" alt="13 — Open Carla demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace"><img src="https://img.shields.io/badge/14-MBD--dSPACE-0b0e1e?style=flat-square&labelColor=fb7185" alt="14 — Open MBD-dSPACE demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://img.shields.io/badge/15-Arduino-0b0e1e?style=flat-square&labelColor=f97316" alt="15 — Open Arduino demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator"><img src="https://img.shields.io/badge/16-SpeechCalculator-0b0e1e?style=flat-square&labelColor=f59e0b" alt="16 — Open SpeechCalculator demo and details"></a>
-  <a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20"><img src="https://img.shields.io/badge/17-Java%20Arcade%20%28~20%29-0b0e1e?style=flat-square&labelColor=fb7185" alt="17 — Open Java Arcade (~20) demo and details"></a>
-</p>
+<p align="center"><sub>Click any preview above to open the project, or visit the <a href="https://thippeswammy.github.io/showreel.html"><b>Showreel</b></a> to browse, replay, and explore every build.</sub></p>
 
 <details>
-<summary><b>Preview all remaining synced demos (14 more · click any card to open its exact details)</b></summary>
+<summary><b>Explore more projects &amp; previews</b></summary>
 
   <table>
     <tr>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="assets/clips/adas-indian-roads.webp" alt="02 Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
-        <sub><b>02 · <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads">Indian Road ADAS</a></b> · <a href="https://thippeswammy.github.io/showreel.html#adas-indian-roads">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="assets/clips/adas-indian-roads.webp" alt="Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#adas-indian-roads">Indian Road ADAS</a></b> · <a href="https://thippeswammy.github.io/showreel.html#adas-indian-roads">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection"><img src="assets/clips/repo-lanelinesdetection.webp" alt="03 LaneLinesDetection" width="100%"></a><br>
-        <sub><b>03 · <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection">LaneLinesDetection</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanelinesdetection">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection"><img src="assets/clips/repo-lanelinesdetection.webp" alt="LaneLinesDetection" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-lanelinesdetection">LaneLinesDetection</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanelinesdetection">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-zed2i"><img src="https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_capture.poster.webp" alt="04 ZED2i" width="100%"></a><br>
-        <sub><b>04 · <a href="https://thippeswammy.github.io/?open=details#repo-zed2i">ZED2i</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-zed2i">Coverflow ▶</a></sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-facerecognition"><img src="https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp" alt="05 FaceRecognition" width="100%"></a><br>
-        <sub><b>05 · <a href="https://thippeswammy.github.io/?open=details#repo-facerecognition">FaceRecognition</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-facerecognition">Coverflow ▶</a></sub>
-      </td>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="assets/clips/repo-gitam-campus-av.webp" alt="07 GITAM-Campus-AV" width="100%"></a><br>
-        <sub><b>07 · <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av">GITAM-Campus-AV</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-gitam-campus-av">Coverflow ▶</a></sub>
-      </td>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3"><img src="assets/clips/repo-orb-slam3.webp" alt="09 ORB_SLAM3" width="100%"></a><br>
-        <sub><b>09 · <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3">ORB-SLAM3</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-orb-slam3">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-zed2i"><img src="https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_capture.poster.webp" alt="ZED2i" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-zed2i">ZED2i</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-zed2i">Watch ▶</a></sub>
       </td>
     </tr>
     <tr>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws"><img src="https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.poster.webp" alt="10 rtab_ws" width="100%"></a><br>
-        <sub><b>10 · <a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws">RTAB-Map</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-rtab-ws">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-facerecognition"><img src="https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp" alt="FaceRecognition" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-facerecognition">FaceRecognition</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-facerecognition">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="assets/clips/repo-my-bot.webp" alt="11 my_bot" width="100%"></a><br>
-        <sub><b>11 · <a href="https://thippeswammy.github.io/?open=details#repo-my-bot">my_bot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-my-bot">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av"><img src="assets/clips/repo-gitam-campus-av.webp" alt="GITAM-Campus-AV" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-gitam-campus-av">GITAM-Campus-AV</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-gitam-campus-av">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="assets/clips/repo-lanemappingtool.webp" alt="12 LaneMappingTool" width="100%"></a><br>
-        <sub><b>12 · <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool">LaneMappingTool</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanemappingtool">Coverflow ▶</a></sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-carla"><img src="https://raw.githubusercontent.com/thippeswammy/Carla/master/assets/portfolio/carla_simulation_timelapse.poster.webp" alt="13 Carla" width="100%"></a><br>
-        <sub><b>13 · <a href="https://thippeswammy.github.io/?open=details#repo-carla">Carla</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-carla">Coverflow ▶</a></sub>
-      </td>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace"><img src="https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.poster.webp" alt="14 MBD-dSPACE" width="100%"></a><br>
-        <sub><b>14 · <a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace">MBD-dSPACE</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-mbd-dspace">Coverflow ▶</a></sub>
-      </td>
-      <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.poster.webp" alt="15 Arduino" width="100%"></a><br>
-        <sub><b>15 · <a href="https://thippeswammy.github.io/?open=details#repo-arduino">Arduino</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-arduino">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3"><img src="assets/clips/repo-orb-slam3.webp" alt="ORB_SLAM3" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-orb-slam3">ORB-SLAM3</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-orb-slam3">Watch ▶</a></sub>
       </td>
     </tr>
     <tr>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator"><img src="https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/speech_calculator_demo.poster.webp" alt="16 SpeechCalculator" width="100%"></a><br>
-        <sub><b>16 · <a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator">SpeechCalculator</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-speechcalculator">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws"><img src="https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.poster.webp" alt="rtab_ws" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws">RTAB-Map</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-rtab-ws">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20"><img src="https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_gameplay.poster.webp" alt="17 Early Java projects (~20)" width="100%"></a><br>
-        <sub><b>17 · <a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20">Java Arcade (~20)</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-early-java-projects-20">Coverflow ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="assets/clips/repo-my-bot.webp" alt="my_bot" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-my-bot">my_bot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-my-bot">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="assets/clips/repo-lanemappingtool.webp" alt="LaneMappingTool" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool">LaneMappingTool</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-lanemappingtool">Watch ▶</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-carla"><img src="https://raw.githubusercontent.com/thippeswammy/Carla/master/assets/portfolio/carla_simulation_timelapse.poster.webp" alt="Carla" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-carla">Carla</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-carla">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace"><img src="https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.poster.webp" alt="MBD-dSPACE" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace">MBD-dSPACE</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-mbd-dspace">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.poster.webp" alt="Arduino" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-arduino">Arduino</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-arduino">Watch ▶</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator"><img src="https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/speech_calculator_demo.poster.webp" alt="SpeechCalculator" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator">SpeechCalculator</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-speechcalculator">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20"><img src="https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_gameplay.poster.webp" alt="Early Java projects (~20)" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20">Java Arcade (~20)</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-early-java-projects-20">Watch ▶</a></sub>
       </td>
       <td width="33%"></td>
     </tr>

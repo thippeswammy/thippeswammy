@@ -66,7 +66,7 @@ def verify_profile_readme() -> list[dict]:
     print(f"  OK: All {len(projects)}/{len(projects)} enabled portfolio demos synced with exact ?open=details# links")
 
     # Verify the 3-slot Spotlight Stage has 3 distinct clickable <a href> anchors
-    stage_match = re.search(r"### Systems in Motion.*?<table>(.*?)</table>", readme, re.S)
+    stage_match = re.search(r"### Work in Motion.*?<table>(.*?)</table>", readme, re.S)
     assert stage_match, "Could not locate 3-slot Spotlight Stage table in README.md"
     stage_hrefs = re.findall(r'<a href="([^"]+)">', stage_match.group(1))
     assert len(stage_hrefs) == 3 and len(set(stage_hrefs)) == 3, f"Expected 3 distinct spotlight hrefs, got {stage_hrefs}"

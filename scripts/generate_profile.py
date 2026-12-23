@@ -320,21 +320,15 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         )
     stage_table = "<table>\n  <tr>\n" + "\n".join(stage_cells) + "\n  </tr>\n</table>"
 
-    # Interactive Coverflow Player CTA button (real Left/Right/Replay/1..N controls on thippeswammy.github.io)
-    coverflow_cta = (
+    # Clean, inviting Showreel CTA button
+    showreel_cta = (
         f'<a href="{SHOWREEL_URL}">'
-        f'<img src="https://img.shields.io/badge/{quote("◀  ▶  ↺  INTERACTIVE COVERFLOW", safe="")}-'
-        f'{quote(f"PLAY ALL {len(projects)} ENABLED DEMOS ↗", safe="")}-{acc_cycle[0].lstrip("#")}'
-        f'?style=for-the-badge&labelColor=0b0e1e" alt="Launch Interactive 3-Slot Coverflow Player with Left, Right, Replay and 1 to {len(projects)} controls"></a>'
+        f'<img src="https://img.shields.io/badge/{quote("▶  INTERACTIVE SHOWREEL", safe="")}-'
+        f'{quote("BROWSE & WATCH ALL PROJECTS ↗", safe="")}-{acc_cycle[0].lstrip("#")}'
+        f'?style=for-the-badge&labelColor=0b0e1e" alt="Explore the interactive showreel and watch all projects"></a>'
     )
 
-    # Full auto-synced numbered 01..N quick-jump dock
-    dock_lines = [
-        "  " + dock_badge(p["num"], p["short_label"], acc_cycle[(p["num"] - 1) % 3], detail_url(p["anchor"]))
-        for p in projects
-    ]
-
-    # Expandable native GitHub <details> visual gallery for remaining synced projects (04..N)
+    # Expandable native GitHub <details> visual gallery for remaining projects
     gallery_rows = []
     for i in range(0, len(rest), 3):
         chunk = rest[i : i + 3]
@@ -345,8 +339,8 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
             r_href = showreel_url(p["anchor"])
             cells.append(
                 f'      <td width="33%" align="center" valign="top">\n'
-                f'        <a href="{d_href}"><img src="{src}" alt="{p["num"]:02d} {esc(p["title"])}" width="100%"></a><br>\n'
-                f'        <sub><b>{p["num"]:02d} · <a href="{d_href}">{esc(p["short_label"])}</a></b> · <a href="{r_href}">Coverflow ▶</a></sub>\n'
+                f'        <a href="{d_href}"><img src="{src}" alt="{esc(p["title"])}" width="100%"></a><br>\n'
+                f'        <sub><b><a href="{d_href}">{esc(p["short_label"])}</a></b> · <a href="{r_href}">Watch ▶</a></sub>\n'
                 f'      </td>'
             )
         while len(cells) < 3:
@@ -367,7 +361,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         "</p>\n",
         '<p align="center">',
         "  " + action_badge("Portfolio", "thippeswammy.github.io", acc_cycle[0], SITE),
-        "  " + action_badge("Interactive Showreel", f"{len(projects)} Demos", acc_cycle[2], SHOWREEL_URL),
+        "  " + action_badge("Showreel", "Watch Live", acc_cycle[2], SHOWREEL_URL),
         "  " + action_badge("Resume", "Download PDF", acc_cycle[1], resume),
         "  " + action_badge("LinkedIn", "Thippeswamy K.S.", "0a66c2", linkedin, "linkedin"),
         "  " + action_badge("Email", email, "0b0e1e", f"mailto:{email}", "gmail"),
@@ -377,17 +371,14 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         "My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.\n",
         "I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.\n",
         "---\n",
-        f"### Systems in Motion ({len(projects)} Synced Demos)\n",
+        "### Work in Motion\n",
         stage_table + "\n",
         '<p align="center">',
-        f"  {coverflow_cta}",
+        f"  {showreel_cta}",
         "</p>\n",
-        f'<p align="center"><sub>Click <b>any clip above</b> to jump directly to that exact project\'s HD demo &amp; details, or launch the <a href="{SHOWREEL_URL}"><b>Interactive Coverflow Player</b></a> for Left/Right switching, Replay, and 01–{len(projects):02d} controls.</sub></p>\n',
-        '<p align="center">',
-        *dock_lines,
-        "</p>\n",
+        f'<p align="center"><sub>Click any preview above to open the project, or visit the <a href="{SHOWREEL_URL}"><b>Showreel</b></a> to browse, replay, and explore every build.</sub></p>\n',
         "<details>",
-        f"<summary><b>Preview all remaining synced demos ({len(rest)} more · click any card to open its exact details)</b></summary>\n",
+        "<summary><b>Explore more projects &amp; previews</b></summary>\n",
         "  <table>",
         *gallery_rows,
         "  </table>\n",
