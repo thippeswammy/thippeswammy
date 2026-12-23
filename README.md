@@ -1,11 +1,11 @@
+<h1 align="center">Thippeswamy K.S.</h1>
+<p align="center"><b>Computer Vision, Machine Learning &amp; Robotics Software Engineer</b></p>
+<p align="center"><i>Building vision models, 3D perception &amp; robotics software — plus the tools that make them real.</i></p>
 <p align="center">
-<a href="https://thippeswammy.github.io/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/svg/hero-light.svg">
-  <img src="assets/svg/hero-dark.svg" alt="Thippeswamy K.S. — Computer Vision, Machine Learning &amp; Robotics Software Engineer" width="100%">
-</picture>
-</a>
+  <code>Junior Robotics Engineer · Virya Autonomous Technologies</code> &nbsp;·&nbsp;
+  <code>Bengaluru, India</code> &nbsp;·&nbsp;
+  <code>IEEE DISCOVER 2026 Author</code> &nbsp;·&nbsp;
+  <code>B.Tech ECE · GITAM (8.55 CGPA)</code>
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
   <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K.S.-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-0b0e1e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
+
+---
 
 ### About Me
 
@@ -33,14 +35,10 @@ I care most about software that holds up outside clean benchmarks: training perc
 </p>
 
 <p align="center">
-<a href="https://thippeswammy.github.io/showreel.html">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/showreel-cta-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/svg/showreel-cta-light.svg">
-  <img src="assets/svg/showreel-cta-dark.svg" alt="Explore Interactive Showreel — Switch projects, replay demos, and jump into full write-ups" width="100%">
-</picture>
-</a>
+  <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%20INTERACTIVE%20SHOWREEL-WATCH%20%26%20EXPLORE%20ALL%20PROJECTS%20%E2%86%97-f59e0b?style=for-the-badge&labelColor=0b0e1e" alt="Open Interactive Showreel to browse, replay, and explore every project"></a>
 </p>
+
+<p align="center"><sub>Click the reel above or open the <a href="https://thippeswammy.github.io/showreel.html"><b>Interactive Showreel</b></a> to switch projects (<kbd>←</kbd> <kbd>→</kbd>), replay demos (<kbd>R</kbd>), filter by area, and jump straight into any project write-up.</sub></p>
 
 <details>
 <summary><b>Browse individual projects directly</b></summary>
@@ -142,15 +140,11 @@ I care most about software that holds up outside clean benchmarks: training perc
 
 ### Tech Stack
 
-<p align="center">
-<a href="https://thippeswammy.github.io/#skills">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/svg/stack-light.svg">
-  <img src="assets/svg/stack-dark.svg" alt="Defined 5-layer tech stack across Languages, CV/ML, Robotics/3D, Acceleration/Sensors, and Software/Apps" width="100%">
-</picture>
-</a>
-</p>
+- **Languages & Core** — `C++17` `Python` `C11` `Kotlin` `Java` `MATLAB / Simulink` `CMake` `Linux` `Git`
+- **CV & Machine Learning** — `PyTorch` `LibTorch` `YOLO / YOLO-World` `SAM2` `CoTracker3` `Depth Anything` `OpenCV` `ONNX`
+- **Robotics & 3D Vision** — `ROS 2` `GTSAM` `Open3D` `ORB-SLAM3` `DROID-SLAM` `RTAB-Map` `Nav2` `Gazebo` `TF2`
+- **Acceleration & Sensors** — `TensorRT FP16` `CUDA` `Jetson ARM64` `Velodyne LiDAR` `RealSense` `ZED 2i` `IMU / RTK-GNSS`
+- **Software, Apps & AI** — `Qt5 / VTK` `PyQt5` `React` `Flask` `Android` `Rerun` `Unity / AR` `MCP / LLM Agents`
 
 ### Research & Portfolio
 

@@ -65,10 +65,11 @@ def verify_profile_readme() -> list[dict]:
         assert expected_url in readme, f"Missing deep link for {proj['num']:02d} {proj['anchor']}"
     print(f"  OK: All {len(projects)}/{len(projects)} enabled portfolio projects linked accurately with ?open=details#")
 
-    # Verify the rolling showcase links directly to showreel.html (zero wrong-project redirect)
+    # Verify the rolling showcase links directly to showreel.html and no text-in-SVG images remain
     assert 'href="https://thippeswammy.github.io/showreel.html"' in readme and 'assets/clips/rolling_showcase.webp' in readme
-    assert 'assets/svg/showreel-cta-dark.svg' in readme and 'assets/svg/showreel-cta-light.svg' in readme
-    print("  OK: Rolling all-projects showcase & animated Showreel CTA SVG verified")
+    assert "assets/svg/" not in readme, "Expected native Markdown without static text-in-SVG images"
+    assert "`C++17`" in readme and "`PyTorch`" in readme and "`ROS 2`" in readme, "Expected copy-pasteable native tech stack"
+    print("  OK: Native responsive Markdown, copy-pasteable stack, and rolling showcase verified")
     return projects
 
 
