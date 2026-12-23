@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Generate dark/light custom SVGs and README.md for github.com/thippeswammy.
+
+Replicates the exact design tokens and 4 theme variations (amber, rose, emerald, indigo)
+from thippeswammy.github.io (tokens.css + fx.js + data/portfolio.json):
+  - Surface tokens: #06060f / #0a0c1a / #0b0e1e, 22px card radius, 3px gradient top bar
+  - Fonts: Outfit (headings), Inter (body), JetBrains Mono (pills & metadata)
+  - 4-theme swatch bar indicator matching the portfolio's accent switcher
+  - Auto-reads appearance.defaultTheme from thippeswammy.github.io/data/portfolio.json
+  - Respects portfolio.json visibility/privacy rules (showProject / showDemo)
+
+Usage:
+    python3 scripts/generate_profile.py                  # uses portfolio.json defaultTheme
+    python3 scripts/generate_profile.py --theme rose     # preview rose / emerald / indigo / amber
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+from portfolio_theme import ACCENT_PRESETS, THEME_ORDER, get_svg_palette, resolve_default_theme
+
+ROOT = Path(__file__).resolve().parent.parent
+REEL_CFG_PATH = ROOT / "scripts" / "reel_config.json"
+SVG_DIR = ROOT / "assets" / "svg"
+README_PATH = ROOT / "README.md"
+
+PORTFOLIO_ROOT = ROOT.parent / "thippeswammy.github.io"
+PORTFOLIO_JSON = PORTFOLIO_ROOT / "data" / "portfolio.json"
+
+SITE = "https://thippeswammy.github.io/"
+
+STACK_LAYERS = [
+    ("LANGUAGES & CORE", ["C++17", "Python", "C11", "Kotlin", "Java", "MATLAB / Simulink", "CMake", "Linux", "Git"]),
+    ("CV & MACHINE LEARNING", ["PyTorch", "LibTorch", "YOLO / YOLO-World", "SAM2", "CoTracker3", "Depth Anything", "OpenCV", "ONNX"]),
+    ("ROBOTICS & 3D VISION", ["ROS 2", "GTSAM", "Open3D", "ORB-SLAM3", "DROID-SLAM", "RTAB-Map", "Nav2", "Gazebo", "TF2"]),
+    ("ACCELERATION & SENSORS", ["TensorRT FP16", "CUDA", "Jetson ARM64", "Velodyne LiDAR", "RealSense", "ZED 2i", "IMU / RTK-GNSS"]),
+    ("SOFTWARE, APPS & AI", ["Qt5 / VTK", "PyQt5", "React", "Flask", "Android", "Rerun", "Unity / AR", "MCP / LLM Agents"]),
+]
+
+
+def esc(s: str) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def render_theme_swatches(active_theme: str, t: dict[str, str], x: int, y: int) -> str:
+    """Render the portfolio's signature 4-theme swatch dots (amber, rose, emerald, indigo)."""
+    parts = [f'    <g transform="translate({x}, {y})">']
+    parts.append(
+        f'      <rect x="0" y="0" width="76" height="22" rx="11" fill="{t["pill_bg"]}" stroke="{t["border_hi"]}" stroke-width="1"/>'
+    )
+    for idx, name in enumerate(THEME_ORDER):
+        cx = 14 + idx * 16
+        cy = 11
+        col = str(ACCENT_PRESETS[name]["primary"])
+        if name == active_theme:
+            parts.append(f'      <circle cx="{cx}" cy="{cy}" r="5.5" fill="none" stroke="{col}" stroke-width="1.3" opacity="0.9"/>')
+            parts.append(f'      <circle cx="{cx}" cy="{cy}" r="3.4" fill="{col}"/>')
+        else:
+            parts.append(f'      <circle cx="{cx}" cy="{cy}" r="3.1" fill="{col}" opacity="0.55"/>')
+    parts.append("    </g>")
+    return "\n".join(parts)
+
+
+def render_hero_svg(theme_name: str, mode: str) -> str:
+    t = get_svg_palette(theme_name, mode)
+    W, H = 920, 218
+    R = t["radius"]
+    glow_op = "0.19" if mode == "dark" else "0.10"
+    grid_op = "0.20" if mode == "dark" else "0.28"
+    swatches = render_theme_swatches(theme_name, t, W - 102, 24)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Thippeswamy K.S. — Computer Vision, Machine Learning and Robotics Software Engineer">
+  <defs>
+    <linearGradient id="bg-{mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t['bg']}"/>
+      <stop offset="55%" stop-color="{t['bg2']}"/>
+      <stop offset="100%" stop-color="{t['card']}"/>
+    </linearGradient>
+    <linearGradient id="grad-{mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['accent']}"/>
+      <stop offset="100%" stop-color="{t['accent2']}"/>
+    </linearGradient>
+    <radialGradient id="glow-{mode}" cx="82%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="{glow_op}"/>
+      <stop offset="55%" stop-color="{t['accent2']}" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-{mode}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="{t['dot']}" opacity="{grid_op}"/>
+    </pattern>
+    <clipPath id="clip-{mode}">
+      <rect width="{W}" height="{H}" rx="{R}"/>
+    </clipPath>
+  </defs>
+  <style>
+    .font-h {{ font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }}
+    .font-b {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
+    .font-m {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    @keyframes dashFlow {{
+      0% {{ stroke-dashoffset: 240; }}
+      100% {{ stroke-dashoffset: 0; }}
+    }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 0.95; r: 4; }}
+      50% {{ opacity: 0.45; r: 5.5; }}
+    }}
+    .traj {{ stroke-dasharray: 8 6; animation: dashFlow 9s linear infinite; }}
+    .pulse {{ animation: pulseDot 2.8s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#clip-{mode})">
+    <rect width="{W}" height="{H}" fill="url(#bg-{mode})"/>
+    <rect width="{W}" height="{H}" fill="url(#dots-{mode})"/>
+    <rect width="{W}" height="{H}" fill="url(#glow-{mode})"/>
+    <!-- Signature full-width 3px portfolio gradient accent bar -->
+    <rect x="0" y="0" width="{W}" height="3" fill="url(#grad-{mode})"/>
+
+    <!-- Minimal right-side spatial / vision graph motif -->
+    <g transform="translate(650, 26)" opacity="0.9">
+      <circle cx="145" cy="84" r="74" fill="none" stroke="{t['border_hi']}" stroke-width="1" stroke-dasharray="3 5"/>
+      <circle cx="145" cy="84" r="46" fill="none" stroke="{t['border_hi']}" stroke-width="1" stroke-dasharray="2 4"/>
+      <circle cx="145" cy="84" r="22" fill="none" stroke="{t['accent']}" stroke-opacity="0.38" stroke-width="1"/>
+      <line x1="66" y1="84" x2="224" y2="84" stroke="{t['border_hi']}" stroke-width="0.8"/>
+      <line x1="145" y1="8" x2="145" y2="160" stroke="{t['border_hi']}" stroke-width="0.8"/>
+      <path class="traj" d="M 56 130 C 90 116, 94 62, 134 70 C 174 78, 178 34, 222 42" fill="none" stroke="url(#grad-{mode})" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="56" cy="130" r="3" fill="{t['muted']}"/>
+      <circle cx="134" cy="70" r="3.5" fill="{t['accent']}"/>
+      <circle class="pulse" cx="222" cy="42" r="4" fill="{t['accent2']}"/>
+      <text x="145" y="174" text-anchor="middle" class="font-m" font-size="9.5" fill="{t['dim']}" letter-spacing="1.1">CV · ML · ROBOTICS</text>
+    </g>
+
+    <!-- Portfolio 4-theme swatch indicator -->
+{swatches}
+
+    <!-- Status Pill -->
+    <g transform="translate(34, 26)">
+      <rect x="0" y="0" width="388" height="24" rx="12" fill="{t['pill_bg']}" stroke="{t['border_hi']}" stroke-width="1"/>
+      <circle cx="14" cy="12" r="4" fill="{t['accent']}"/>
+      <text x="26" y="15.5" class="font-m" font-size="10" font-weight="700" fill="{t['accent']}" letter-spacing="0.8">JUNIOR ROBOTICS ENGINEER · VIRYA AUTONOMOUS</text>
+    </g>
+
+    <!-- Main Identity -->
+    <text x="34" y="96" class="font-h" font-size="36" font-weight="800" fill="{t['text']}" letter-spacing="-0.6">Thippeswamy K.S.</text>
+    <text x="34" y="124" class="font-h" font-size="14.5" font-weight="600" fill="url(#grad-{mode})">Computer Vision, Machine Learning &amp; Robotics Software Engineer</text>
+
+    <!-- Mission Line -->
+    <text x="34" y="154" class="font-b" font-size="13.5" fill="{t['text2']}">Building vision models, 3D perception &amp; robotics software — plus the tools that make them real.</text>
+
+    <!-- Bottom Strip -->
+    <line x1="34" y1="175" x2="640" y2="175" stroke="{t['border_hex']}" stroke-width="1"/>
+    <text x="34" y="197" class="font-m" font-size="10.5" fill="{t['muted']}" letter-spacing="0.4">BENGALURU, INDIA   ·   IEEE DISCOVER 2026 AUTHOR   ·   B.TECH ECE · GITAM (8.55 CGPA)</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="{R}" fill="none" stroke="{t['border_hex']}" stroke-width="1"/>
+</svg>
+"""
+
+
+def render_stack_svg(theme_name: str, mode: str) -> str:
+    t = get_svg_palette(theme_name, mode)
+    W = 920
+    R = t["radius"]
+    row_h = 44
+    pad_top = 48
+    pad_bottom = 18
+    H = pad_top + len(STACK_LAYERS) * row_h + pad_bottom
+    label_x = 26
+    pills_start_x = 212
+
+    rows_svg = []
+    for idx, (layer_name, items) in enumerate(STACK_LAYERS):
+        ry = pad_top + idx * row_h
+        if idx > 0:
+            rows_svg.append(
+                f'    <line x1="24" y1="{ry - 6}" x2="{W - 24}" y2="{ry - 6}" stroke="{t["border_hex"]}" stroke-width="1"/>'
+            )
+        # Signature 45-degree rotated diamond bullet from components.css (.f-bullets li::before)
+        dy = ry + 15
+        rows_svg.append(
+            f'    <rect x="{label_x}" y="{dy - 3}" width="6" height="6" rx="1.5" fill="url(#s-grad-{mode})" transform="rotate(45 {label_x + 3} {dy})"/>'
+        )
+        rows_svg.append(
+            f'    <text x="{label_x + 15}" y="{ry + 19}" class="font-m" font-size="10.2" font-weight="700" fill="{t["text2"]}" letter-spacing="0.5">{esc(layer_name)}</text>'
+        )
+
+        cx = pills_start_x
+        for item in items:
+            # Matches .tag (rx="8", mono 11px, subtle translucent fill + hairline border)
+            pw = max(44, int(round(len(item) * 6.45 + 18)))
+            if cx + pw > W - 20:
+                break
+            rows_svg.append(
+                f'    <rect x="{cx}" y="{ry + 3}" width="{pw}" height="24" rx="8" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
+            )
+            rows_svg.append(
+                f'    <text x="{cx + pw / 2:.1f}" y="{ry + 18.5}" text-anchor="middle" class="font-m" font-size="10.5" font-weight="600" fill="{t["pill_text"]}">{esc(item)}</text>'
+            )
+            cx += pw + 6
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Defined 5-Layer Engineering Tech Stack">
+  <defs>
+    <linearGradient id="s-bg-{mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t['bg']}"/>
+      <stop offset="100%" stop-color="{t['card']}"/>
+    </linearGradient>
+    <linearGradient id="s-grad-{mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['accent']}"/>
+      <stop offset="100%" stop-color="{t['accent2']}"/>
+    </linearGradient>
+    <clipPath id="s-clip-{mode}">
+      <rect width="{W}" height="{H}" rx="{R}"/>
+    </clipPath>
+  </defs>
+  <style>
+    .font-b {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
+    .font-m {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+  </style>
+  <g clip-path="url(#s-clip-{mode})">
+    <rect width="{W}" height="{H}" fill="url(#s-bg-{mode})"/>
+    <!-- Signature full-width 3px portfolio gradient accent bar -->
+    <rect x="0" y="0" width="{W}" height="3" fill="url(#s-grad-{mode})"/>
+    <text x="26" y="29" class="font-m" font-size="10.5" font-weight="700" fill="{t['accent']}" letter-spacing="1.2">TECH STACK  ·  COMPUTER VISION, ML, ROBOTICS &amp; SOFTWARE</text>
+{chr(10).join(rows_svg)}
+  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="{R}" fill="none" stroke="{t['border_hex']}" stroke-width="1"/>
+</svg>
+"""
+
+
+def picture_tag(name: str, alt: str, href: str = "") -> str:
+    pic = (
+        f'<picture>\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="assets/svg/{name}-dark.svg">\n'
+        f'  <source media="(prefers-color-scheme: light)" srcset="assets/svg/{name}-light.svg">\n'
+        f'  <img src="assets/svg/{name}-dark.svg" alt="{esc(alt)}" width="100%">\n'
+        f'</picture>'
+    )
+    if href:
+        return f'<a href="{href}">\n{pic}\n</a>'
+    return pic
+
+
+def dock_badge(idx: int, label: str, color_hex: str, href: str) -> str:
+    left = quote(f"{idx:02d}", safe="")
+    right = quote(f"▶ {label}".replace("-", "--"), safe="")
+    c = color_hex.lstrip("#")
+    url = f"https://img.shields.io/badge/{left}-{right}-0b0e1e?style=for-the-badge&labelColor={c}"
+    return f'<a href="{href}"><img src="{url}" alt="Open {esc(label)} demo and details"></a>'
+
+
+def action_badge(label: str, message: str, color_hex: str, href: str, logo: str = "") -> str:
+    l = quote(label.replace("-", "--"), safe="")
+    m = quote(message.replace("-", "--"), safe="")
+    c = color_hex.lstrip("#")
+    url = f"https://img.shields.io/badge/{l}-{m}-{c}?style=flat-square"
+    if logo:
+        url += f"&logo={logo}&logoColor=white"
+    return f'<a href="{href}"><img src="{url}" alt="{esc(label)}"></a>'
+
+
+def detail_url(anchor: str) -> str:
+    return f"{SITE}?open=details#{anchor}"
+
+
+def is_project_visible(obj: dict) -> bool:
+    if not obj:
+        return False
+    if obj.get("showProject") is False or obj.get("hidden") is True:
+        return False
+    vis = obj.get("visibility")
+    if isinstance(vis, dict) and vis.get("showProject") is False:
+        return False
+    return True
+
+
+def collect_project_pages(portfolio: dict | None) -> list[tuple[str, list[tuple[str, str]]]]:
+    if not portfolio:
+        return []
+    areas = []
+    sources = [(p.get("nav", ""), p.get("groups", [])) for p in portfolio.get("parts", [])]
+    sources.append(("More work", (portfolio.get("more_work") or {}).get("groups", [])))
+    for nav, groups in sources:
+        pages = []
+        for g in groups:
+            for it in g.get("items", []):
+                if not is_project_visible(it):
+                    continue
+                for entry in [it] + [a for a in it.get("also", []) if is_project_visible(a)]:
+                    if entry.get("page") and not entry.get("private"):
+                        pages.append((entry["name"], entry["page"]))
+        if pages:
+            areas.append((nav, pages))
+    return areas
+
+
+def build_readme(theme_name: str, reel_cfg: dict, portfolio: dict | None) -> str:
+    preset = ACCENT_PRESETS[theme_name]
+    acc_cycle = [str(preset["primary"]), str(preset["secondary"]), str(preset["tertiary"])]
+
+    prof = (portfolio or {}).get("profile") or {}
+    linkedin = prof.get("linkedin", "https://www.linkedin.com/in/thippeswamy-k-s-448019260/")
+    email = prof.get("email", "thippeswamy636408@gmail.com")
+    resume = SITE + prof.get("resume", "assets/THIPPESWAMY_KS_CV.pdf")
+
+    clips = reel_cfg.get("clips", [])
+    dock_lines = [
+        "  " + dock_badge(i + 1, c["dock_label"], acc_cycle[i % 3], detail_url(c["portfolio_anchor"]))
+        for i, c in enumerate(clips)
+    ]
+
+    pages = collect_project_pages(portfolio)
+    pages_md = ""
+    if pages:
+        lines = []
+        for nav, items in pages:
+            lines.append(f"- **{nav}:** " + " · ".join(f"[{n}]({u})" for n, u in items))
+        pages_md = "\n".join(lines)
+
+    out = [
+        '<p align="center">',
+        picture_tag("hero", "Thippeswamy K.S. — Computer Vision, Machine Learning & Robotics Software Engineer", SITE),
+        "</p>\n",
+        '<p align="center">',
+        "  " + action_badge("Portfolio", "thippeswammy.github.io", acc_cycle[0], SITE),
+        "  " + action_badge("Resume", "Download PDF", acc_cycle[1], resume),
+        "  " + action_badge("LinkedIn", "Thippeswamy K.S.", "0a66c2", linkedin, "linkedin"),
+        "  " + action_badge("Email", email, "0b0e1e", f"mailto:{email}", "gmail"),
+        "</p>\n",
+        "### About Me\n",
+        "I'm **Thippeswamy K.S.** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. "
+        "My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.\n",
+        "I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.\n",
+        "---\n",
+        "### Systems in Motion\n",
+        '<p align="center">',
+        f'  <a href="{SITE}#cv-ml">',
+        '    <img src="assets/clips/spotlight_reel.webp" alt="Rolling 3-slot spotlight showcase of computer vision, 3D SLAM, ROS 2 perception, and robotics software demos" width="100%">',
+        "  </a>",
+        "</p>\n",
+        '<p align="center">',
+        *dock_lines,
+        "</p>\n",
+        f'<p align="center"><sub>Click any project above to jump directly to its <b>full HD demo, architecture &amp; write-up</b> on <a href="{SITE}">thippeswammy.github.io</a>.</sub></p>\n',
+        "---\n",
+        "### What I Work On & Enjoy Building\n",
+        "- **Computer Vision & Machine Learning** — Object detection, drivable-road and instance segmentation, multi-object tracking with appearance re-ID, monocular depth estimation, open-vocabulary detection (`YOLO-World`), and synthetic/auto-labeled data pipelines built for real-world traffic and indoor scenes ([Indian Road ADAS]("
+        + detail_url("adas-indian-roads")
+        + "), [LaneLinesDetection]("
+        + detail_url("repo-lanelinesdetection")
+        + "), [SceneComposer]("
+        + detail_url("repo-scenecomposer")
+        + "), [ZED 2i Stereo]("
+        + detail_url("repo-zed2i")
+        + ")).",
+        "- **Robotics Software, 3D Perception & SLAM** — Writing modular **ROS 2** stacks, classical and deep monocular/stereo/RGB-D & LiDAR-visual SLAM (`ORB-SLAM3`, `DROID-SLAM`, `RTAB-Map + SuperPoint/SuperGlue`), pose-graph optimization (`GTSAM`), camera–LiDAR TF2 fusion, and 3D uneven-terrain navigation ([Semantic Robot Perception]("
+        + detail_url("semantic-robot-perception")
+        + "), [IEEE VO Benchmark]("
+        + detail_url("vo-benchmark")
+        + "), [DROID-SLAM]("
+        + detail_url("repo-droid-slam")
+        + "), [ORB-SLAM3]("
+        + detail_url("repo-orb-slam3")
+        + "), [RTAB-Map]("
+        + detail_url("repo-rtab-ws")
+        + "), [3D Mesh Nav]("
+        + detail_url("repo-sdf-to-nav-mesh")
+        + ")).",
+        "- **High-Performance Systems & Real-Time Deployment** — Bridging research code and production speed: converting Python/ROS prototypes into multi-threaded **C++17, LibTorch, ONNX, CUDA, and TensorRT FP16** pipelines profiled on laptops and ARM64 NVIDIA Jetson hardware, backed by reproducible multi-dataset evaluation harnesses.",
+        "- **Developer Tools, Apps & AI Software** — I love building practical software around ML and robotics, not just models: a PyPI SAM2 + CoTracker3 video auto-labeling desktop app ([AutoSegmentor]("
+        + detail_url("autosegmentor")
+        + ")), a React + Flask B-spline lane-graph editor ([LaneMappingTool]("
+        + detail_url("repo-lanemappingtool")
+        + ")), a pure C11 zero-ROS dataset API & web viewer ([GITAM-Campus-AV]("
+        + detail_url("repo-gitam-campus-av")
+        + ")), a Kotlin Android synchronized camera/IMU/GNSS recorder ([phone-sensor-recorder](https://github.com/thippeswammy/phone-sensor-recorder)), a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem]("
+        + detail_url("repo-jarviscontrolsystem")
+        + ")), and automotive simulation/HIL workflows ([MBD-dSPACE]("
+        + detail_url("repo-mbd-dspace")
+        + ")).\n",
+        "### Tech Stack\n",
+        '<p align="center">',
+        picture_tag("stack", "Defined 5-layer tech stack across Languages, CV/ML, Robotics/3D, Acceleration/Sensors, and Software/Apps", f"{SITE}#skills"),
+        "</p>\n",
+        "### Research & Portfolio\n",
+        f"> **Publication:** [*Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms*]({SITE}#publication) — **2026 IEEE DISCOVER** · [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11766505/) · [Paper Codebase](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [GITAM-Campus-AV Dataset](https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV)\n",
+        "<details>",
+        "<summary><b>Explore full portfolio sections &amp; standalone project pages</b></summary>\n",
+        f"- **Portfolio Sections:** [CV &amp; ML]({SITE}#cv-ml) · [Robotics]({SITE}#robotics) · [Experience]({SITE}#experience) · [More Work]({SITE}#more-work) · [GitHub Activity Hub]({SITE}#activity) · [Every Repository Explorer]({SITE}explorer.html)",
+    ]
+    if pages_md:
+        out.append(pages_md)
+    out.extend([
+        "",
+        "</details>\n",
+        f'<sub>Always open to Computer Vision, Machine Learning, Robotics Software, and AI Systems collaborations — reach out via <a href="{SITE}#contact">thippeswammy.github.io</a> or <a href="mailto:{email}">email</a>.</sub>\n',
+    ])
+    return "\n".join(out)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--theme", choices=list(THEME_ORDER), default=None, help="override portfolio.json defaultTheme")
+    args = ap.parse_args()
+
+    theme_name = resolve_default_theme(args.theme)
+    SVG_DIR.mkdir(parents=True, exist_ok=True)
+    for mode in ("dark", "light"):
+        (SVG_DIR / f"hero-{mode}.svg").write_text(render_hero_svg(theme_name, mode), encoding="utf-8")
+        (SVG_DIR / f"stack-{mode}.svg").write_text(render_stack_svg(theme_name, mode), encoding="utf-8")
+    print(f"Generated 4 dark/light SVGs in {SVG_DIR} (theme={theme_name})")
+
+    reel_cfg = json.loads(REEL_CFG_PATH.read_text(encoding="utf-8"))
+    portfolio = json.loads(PORTFOLIO_JSON.read_text(encoding="utf-8")) if PORTFOLIO_JSON.exists() else None
+    readme = build_readme(theme_name, reel_cfg, portfolio)
+    README_PATH.write_text(readme, encoding="utf-8")
+    print(f"Wrote {README_PATH} ({len(readme)} chars, theme={theme_name})")
+
+
+if __name__ == "__main__":
+    main()
