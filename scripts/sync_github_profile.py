@@ -45,6 +45,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true", help="Apply profile & repo homepage updates via GitHub API")
     ap.add_argument("--check", action="store_true", help="Audit drift only (default)")
+    ap.add_argument(
+        "--prune-extra-socials",
+        action="store_true",
+        help="Remove GitHub social links not listed in canonical config before adding new ones (GitHub max = 4 links)",
+    )
     args = ap.parse_args()
     apply_changes = args.apply
 
@@ -85,13 +90,19 @@ def main() -> int:
         print("  [OK] Profile sidebar matches canonical config.")
 
     missing_socials = [u for u in desired_socials if u not in cur_socials]
-    print(f"  Current social links: {cur_socials}")
+    extra_socials = [u for u in cur_socials if u not in desired_socials]
+    print(f"  Current social links ({len(cur_socials)}/4 max): {cur_socials}")
     if missing_socials:
         print(f"  [DIFF] Missing social links: {missing_socials}")
+        if len(cur_socials) + len(missing_socials) > 4:
+            print(
+                f"  [INFO] GitHub allows max 4 social links ({len(cur_socials)} existing + {len(missing_socials)} new = "
+                f"{len(cur_socials) + len(missing_socials)}). Pass --prune-extra-socials to remove {extra_socials} first."
+            )
     else:
         print("  [OK] All desired social links present.")
 
-    if apply_changes and (user_diff or missing_socials):
+    if apply_changes and (user_diff or missing_socials or (args.prune_extra_socials and extra_socials)):
         if not has_user_scope():
             print(
                 "  [SKIP PROFILE WRITE] `gh` token lacks `user` scope. Run `gh auth refresh -s user` "
@@ -103,14 +114,29 @@ def main() -> int:
                 print(f"  [APPLIED] PATCH /user -> rc={rc_p}")
                 if rc_p != 0:
                     print(f"    stderr: {res_p}")
-            if missing_socials:
-                rc_a, res_a = gh_json(
-                    ["api", "-X", "POST", "user/social_accounts", "--input", "-"],
-                    {"account_urls": missing_socials},
+            if args.prune_extra_socials and extra_socials:
+                rc_d, res_d = gh_json(
+                    ["api", "-X", "DELETE", "user/social_accounts", "--input", "-"],
+                    {"account_urls": extra_socials},
                 )
-                print(f"  [APPLIED] POST /user/social_accounts -> rc={rc_a}")
-                if rc_a != 0:
-                    print(f"    stderr: {res_a}")
+                print(f"  [APPLIED] DELETE extra social_accounts ({extra_socials}) -> rc={rc_d}")
+                if rc_d != 0:
+                    print(f"    stderr: {res_d}")
+                else:
+                    cur_socials = [u for u in cur_socials if u not in extra_socials]
+            if missing_socials:
+                slots_left = max(0, 4 - len(cur_socials))
+                to_add = missing_socials[:slots_left]
+                if not to_add:
+                    print("  [SKIP] 0/4 social slots free. Re-run with --prune-extra-socials to replace old links.")
+                else:
+                    rc_a, res_a = gh_json(
+                        ["api", "-X", "POST", "user/social_accounts", "--input", "-"],
+                        {"account_urls": to_add},
+                    )
+                    print(f"  [APPLIED] POST /user/social_accounts ({to_add}) -> rc={rc_a}")
+                    if rc_a != 0:
+                        print(f"    stderr: {res_a}")
 
     print("\n=== GitHub Repo Homepages Drift ===")
     repo_homepages: dict[str, str] = gh_cfg.get("repo_homepages", {})
