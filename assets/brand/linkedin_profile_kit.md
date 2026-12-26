@@ -40,11 +40,11 @@ Explore my interactive portfolio, live showreel, code, and open models:
 
 ## 3. Featured Section (Recommended Order)
 
-1. **Interactive Portfolio — AI, Computer Vision & Robotics** — https://thippeswammy.github.io/ *(note: Uses new 1200x630 OG card)*
-2. **Interactive Engineering Showreel (Live Demos)** — https://thippeswammy.github.io/showreel.html *(note: Or pin native 1080p MP4 showreel post)*
-3. **IEEE DISCOVER 2026 Paper — Vision-Based Odometry Benchmark** — https://ieeexplore.ieee.org/abstract/document/11766505/ *(note: Published IEEE Xplore paper)*
-4. **AutoSegmentor (PyPI) — SAM2 + CoTracker3 Video Auto-Labeling** — https://github.com/thippeswammy/AutoSegmentor *(note: Open-source PyPI tool)*
-5. **Hugging Face — Open Models, Datasets & Live ADAS Demo Space** — https://huggingface.co/Thippeswammy *(note: Live Spaces, models & datasets)*
+1. **Interactive Portfolio — AI, Computer Vision & Robotics** — https://thippeswammy.github.io/f/portfolio.html *(note: Real-UI hero thumbnail -> live portfolio)*
+2. **Interactive Showreel — 27 Projects & Live Demos** — https://thippeswammy.github.io/f/showreel.html *(note: Real-UI coverflow thumbnail -> showreel.html)*
+3. **IEEE DISCOVER 2026 — Vision-Based Odometry Benchmark** — https://thippeswammy.github.io/p/vo-benchmark.html *(note: GITAM autonomous shuttle thumbnail -> paper & benchmark modal)*
+4. **Hugging Face — Open Models, Datasets & Portfolio Space** — https://thippeswammy.github.io/f/huggingface.html *(note: Live HF Hub matrix thumbnail -> huggingface.co/Thippeswammy)*
+5. **GitHub — Open-Source CV, SLAM & Robotics (@thippeswammy)** — https://thippeswammy.github.io/f/github.html *(note: Dark GitHub hero + tech stack thumbnail -> github.com/thippeswammy)*
 
 ## 4. Experience Updates
 

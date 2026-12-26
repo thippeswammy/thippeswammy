@@ -53,7 +53,7 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#autosegmentor">AutoSegmentor</a></b> · <a href="https://thippeswammy.github.io/showreel.html#autosegmentor">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp" alt="Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#adas-indian-roads"><img src="https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp" alt="Drivable-Region &amp; Object Perception for Indian Roads" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#adas-indian-roads">Indian Road ADAS</a></b> · <a href="https://thippeswammy.github.io/showreel.html#adas-indian-roads">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
@@ -71,7 +71,7 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-facerecognition">FaceRecognition</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-facerecognition">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="https://thippeswammy.github.io/assets/demos/semantic-robot-perception/semantic_robot_perception_timelapse.poster.webp" alt="Semantic Robot Perception" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception"><img src="https://thippeswammy.github.io/media/private/semantic-robot-perception/semantic_robot_perception_timelapse.poster.webp" alt="Semantic Robot Perception" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#semantic-robot-perception">Semantic Robot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#semantic-robot-perception">Watch ▶</a></sub>
       </td>
     </tr>
