@@ -37,19 +37,20 @@ def main() -> int:
 
     rc = 0
     if args.build or args.apply_apis:
-        rc |= run_step("1/4 GitHub Profile README & SVGs", [sys.executable, str(SCRIPTS / "generate_profile.py")])
+        rc |= run_step("1/5 GitHub Profile README & SVGs", [sys.executable, str(SCRIPTS / "generate_profile.py")])
+        rc |= run_step("2/5 Per-Project Share Pages & Thumbnails (/p/*.html)", [sys.executable, str(SCRIPTS / "generate_project_share_pages.py")])
         brand_cmd = [sys.executable, str(SCRIPTS / "generate_brand_assets.py")]
         if args.skip_mp4:
             brand_cmd.append("--skip-mp4")
-        rc |= run_step("2/4 Brand Assets (OG Cards, LinkedIn Banner, MP4)", brand_cmd)
+        rc |= run_step("3/5 Brand Assets (LinkedIn Banner & MP4)", brand_cmd)
         li_cmd = [sys.executable, str(SCRIPTS / "build_linkedin_kit.py")]
         if args.linkedin_export:
             li_cmd.extend(["--linkedin-export", args.linkedin_export])
-        rc |= run_step("3/4 LinkedIn First-Person Sync Kit", li_cmd)
+        rc |= run_step("4/5 LinkedIn First-Person Sync Kit", li_cmd)
 
     if args.apply_apis:
-        rc |= run_step("4a/4 GitHub Profile & Repo Homepages API Sync", [sys.executable, str(SCRIPTS / "sync_github_profile.py"), "--apply"])
-        rc |= run_step("4b/4 Hugging Face Static Space & Collections API Sync", [sys.executable, str(SCRIPTS / "sync_huggingface.py"), "--apply"])
+        rc |= run_step("5a/5 GitHub Profile & Repo Homepages API Sync", [sys.executable, str(SCRIPTS / "sync_github_profile.py"), "--apply"])
+        rc |= run_step("5b/5 Hugging Face Static Space & Collections API Sync", [sys.executable, str(SCRIPTS / "sync_huggingface.py"), "--apply"])
     elif args.check:
         rc |= run_step("GitHub API Drift Check", [sys.executable, str(SCRIPTS / "sync_github_profile.py"), "--check"])
         rc |= run_step("Hugging Face API Drift Check", [sys.executable, str(SCRIPTS / "sync_huggingface.py"), "--check"])
