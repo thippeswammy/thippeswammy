@@ -143,7 +143,7 @@ How I approached & engineered it:
 
 ### Semantic Robot Perception: Zero-Shot YOLO-World & Camera–LiDAR 3D Fusion (ROS 2) (`Jan 2025 – May 2025`)
 - **Associated with:** `Independent`
-- **Links:** https://thippeswammy.github.io/p/semantic-robot-perception.html · https://thippeswammy.github.io/s/semantic-robot-perception.html
+- **Links:** https://thippeswammy.github.io/p/semantic-robot-perception.html
 - **Skills:** `ROS 2, Sensor Fusion, LiDAR, Computer Vision, SLAM, Python (Programming Language)`
 ```text
 Hard-coded detector classes break the moment a mobile robot enters a new warehouse or room. I designed a modular 4-package ROS 2 Humble stack so a robot can detect arbitrary text-prompted targets zero-shot and pin them accurately into a persistent 3D map.
@@ -169,7 +169,7 @@ What I engineered:
 
 ### LaneLinesDetection: Classical OpenCV to Temporally Stabilized HybridNets ONNX (`Jun 2024 – Dec 2024`)
 - **Associated with:** `GITAM Deemed University`
-- **Links:** https://thippeswammy.github.io/p/repo-lanelinesdetection.html · https://thippeswammy.github.io/s/repo-lanelinesdetection.html
+- **Links:** https://thippeswammy.github.io/p/repo-lanelinesdetection.html
 - **Skills:** `Computer Vision, ONNX, OpenCV, Deep Learning, Python (Programming Language), Autonomous Vehicles`
 ```text
 Instead of jumping straight to a black-box model, I structured this project as a 4-stage progression—from classical Canny/Hough and bird's-eye-view polynomial fitting, through U-Net ONNX road segmentation, to a custom temporally stabilized HybridNets ONNX pipeline.
@@ -191,7 +191,7 @@ Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I b
 
 ### AutoSegmentor → `AutoSegmentor: SAM2 + CoTracker3 Video-to-Dataset Auto-Labeling (PyPI)`
 - **Dates:** `Oct 2024 – Present`
-- **Links:** https://thippeswammy.github.io/p/autosegmentor.html · https://thippeswammy.github.io/s/autosegmentor.html · https://pypi.org/project/autosegmentor/
+- **Links:** https://thippeswammy.github.io/p/autosegmentor.html · https://pypi.org/project/autosegmentor/
 - **Skills:** `SAM2, CoTracker3, PyTorch, YOLO, Computer Vision, Data Labeling, OpenCV, Python (Programming Language)`
 ```text
 Manual video labeling was slowing down every perception experiment I ran—so I built AutoSegmentor to turn a few clicks on one frame into complete detection, instance segmentation, and pose datasets for an entire video.
@@ -216,7 +216,7 @@ How I re-architected it:
 ```
 
 ### Drivable Region Detection for Autonomous Driving → `Drivable Region Detection for Autonomous Driving`
-- **Links:** https://thippeswammy.github.io/p/adas-indian-roads.html · https://thippeswammy.github.io/s/adas-indian-roads.html · https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg · https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset
+- **Links:** https://thippeswammy.github.io/p/adas-indian-roads.html · https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg · https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset
 - **Skills:** `YOLOv8, Semantic Segmentation, Computer Vision, Deep Learning, OpenCV, Hugging Face`
 ```text
 Unstructured Indian roads rarely have clean lane markings, so I focused on teaching an autonomous vehicle to directly segment drivable free space and traffic objects in real time.
