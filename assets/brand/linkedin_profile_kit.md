@@ -5,7 +5,7 @@
 
 ## 1. Top Card & Contact Info
 
-- **Display Name:** `Thippeswamy K.S.`
+- **Display Name:** `Thippeswamy K S`
 - **Headline:** `Robotics & Computer Vision Engineer @ Virya Autonomous Technologies | SLAM, Visual Odometry, Sensor Fusion, ROS 2, C++17, PyTorch & TensorRT | IEEE DISCOVER 2026 Author`
 - **Location:** `Bengaluru, Karnataka, India`
 - **Top-Card Custom Link:** `View my portfolio` → `https://thippeswammy.github.io/`

@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/svg/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/svg/hero-light.svg">
-  <img src="assets/svg/hero-dark.svg" alt="Thippeswamy K.S. — Computer Vision, Machine Learning &amp; Robotics Software Engineer" width="100%">
+  <img src="assets/svg/hero-dark.svg" alt="Thippeswamy K S — Computer Vision, Machine Learning &amp; Robotics Software Engineer" width="100%">
 </picture>
 </a>
 </p>
@@ -13,13 +13,13 @@
   <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/Showreel-Watch%20Live-f97316?style=flat-square" alt="Showreel"></a>
   <a href="https://thippeswammy.github.io/assets/THIPPESWAMY_KS_CV.pdf"><img src="https://img.shields.io/badge/Resume-Download%20PDF-fb7185?style=flat-square" alt="Resume"></a>
   <a href="https://huggingface.co/Thippeswammy"><img src="https://img.shields.io/badge/Hugging%20Face-Thippeswammy-ffd21e?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face"></a>
-  <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K.S.-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K%20S-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-0b0e1e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
 ### About Me
 
-I'm **Thippeswamy K.S.** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.
+I'm **Thippeswamy K S** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.
 
 I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.
 
@@ -95,8 +95,8 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws">RTAB-Map</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-rtab-ws">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-my-bot"><img src="https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp" alt="my_bot" width="100%"></a><br>
-        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-my-bot">my_bot</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-my-bot">Watch ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-diffbot-nav2"><img src="https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp" alt="diffbot-nav2" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-diffbot-nav2">diffbot-nav2</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-diffbot-nav2">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
         <a href="https://thippeswammy.github.io/?open=details#repo-lanemappingtool"><img src="https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_mapping_tool_v3.poster.webp" alt="LaneMappingTool" width="100%"></a><br>
@@ -162,7 +162,7 @@ I care most about software that holds up outside clean benchmarks: training perc
 
 - **Portfolio Sections:** [Interactive Showreel](https://thippeswammy.github.io/showreel.html) · [CV &amp; ML](https://thippeswammy.github.io/#cv-ml) · [Robotics](https://thippeswammy.github.io/#robotics) · [Experience](https://thippeswammy.github.io/#experience) · [More Work](https://thippeswammy.github.io/#more-work) · [GitHub Activity Hub](https://thippeswammy.github.io/#activity) · [Every Repository Explorer](https://thippeswammy.github.io/explorer.html)
 - **CV & ML:** [LaneLinesDetection](https://thippeswammy.github.io/LaneLinesDetection/) · [FaceRecognition](https://thippeswammy.github.io/FaceRecognition/)
-- **Robotics:** [my_bot](https://thippeswammy.github.io/my_bot/) · [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [3d_Mesh_robot](https://thippeswammy.github.io/3d_Mesh_robot/)
+- **Robotics:** [diffbot-nav2](https://thippeswammy.github.io/diffbot-nav2/) · [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [skidbot-mesh-nav](https://thippeswammy.github.io/skidbot-mesh-nav/)
 - **More work:** [Arduino](https://thippeswammy.github.io/Arduino/) · [EceProject](https://thippeswammy.github.io/EceProject/)
 
 </details>

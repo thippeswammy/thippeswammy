@@ -145,7 +145,7 @@ def render_hero_svg(theme_name: str, mode: str) -> str:
       <text x="26" y="15.5" class="font-m" font-size="10" font-weight="700" fill="{t['accent']}" letter-spacing="0.8">JUNIOR ROBOTICS ENGINEER · VIRYA AUTONOMOUS</text>
     </g>
 
-    <text x="34" y="96" class="font-h" font-size="36" font-weight="800" fill="{t['text']}" letter-spacing="-0.6">Thippeswamy K.S.</text>
+    <text x="34" y="96" class="font-h" font-size="36" font-weight="800" fill="{t['text']}" letter-spacing="-0.6">Thippeswamy K S</text>
     <text x="34" y="124" class="font-h" font-size="14.5" font-weight="600" fill="url(#grad-{mode})">Computer Vision, Machine Learning &amp; Robotics Software Engineer</text>
     <text x="34" y="154" class="font-b" font-size="13.5" fill="{t['text2']}">Building vision models, 3D perception &amp; robotics software — plus the tools that make them real.</text>
     <line x1="34" y1="175" x2="640" y2="175" stroke="{t['border_hex']}" stroke-width="1"/>
@@ -385,18 +385,18 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
 
     out = [
         '<p align="center">',
-        picture_tag("hero", "Thippeswamy K.S. — Computer Vision, Machine Learning & Robotics Software Engineer", SITE),
+        picture_tag("hero", "Thippeswamy K S — Computer Vision, Machine Learning & Robotics Software Engineer", SITE),
         "</p>\n",
         '<p align="center">',
         "  " + action_badge("Portfolio", "thippeswammy.github.io", acc_cycle[0], SITE),
         "  " + action_badge("Showreel", "Watch Live", acc_cycle[2], SHOWREEL_URL),
         "  " + action_badge("Resume", "Download PDF", acc_cycle[1], resume),
         "  " + action_badge("Hugging Face", "Thippeswammy", "ffd21e", huggingface, "huggingface"),
-        "  " + action_badge("LinkedIn", "Thippeswamy K.S.", "0a66c2", linkedin, "linkedin"),
+        "  " + action_badge("LinkedIn", "Thippeswamy K S", "0a66c2", linkedin, "linkedin"),
         "  " + action_badge("Email", email, "0b0e1e", f"mailto:{email}", "gmail"),
         "</p>\n",
         "### About Me\n",
-        "I'm **Thippeswamy K.S.** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. "
+        "I'm **Thippeswamy K S** — a Junior Robotics Engineer at **[Virya Autonomous Technologies](https://www.virya.ai/)**, published **IEEE DISCOVER 2026** author, and B.Tech ECE graduate from GITAM Bengaluru. "
         "My work sits at the intersection of **computer vision, machine learning, robotics software, and developer tooling**.\n",
         "I care most about software that holds up outside clean benchmarks: training perception models on messy real-world video, fusing cameras and LiDAR into reliable 3D understanding, optimizing inference in **C++17, PyTorch, and TensorRT**, and building the desktop, web, mobile, and dataset tools that make complex ML and robotics workflows effortless to run.\n",
         "---\n",
