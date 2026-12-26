@@ -276,7 +276,7 @@ def sync_unified_static_space(space_id: str, token: str, apply_changes: bool) ->
 
     # Stage ONLY clean public portfolio files (strictly excluding private media/, temp/, .git/, script/)
     public_files = ["index.html", "showreel.html", "explorer.html", "sw.js", ".nojekyll"]
-    public_dirs = ["assets", "data", "p"]
+    public_dirs = ["assets", "data", "p", "s"]
     with tempfile.TemporaryDirectory() as td:
         stage = Path(td)
         (stage / "README.md").write_text(build_space_readme(), encoding="utf-8")

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generate per-project shareable preview pages (`thippeswammy.github.io/p/<anchor>.html`)
-and LinkedIn-compatible JPEG OG thumbnails (`assets/p-thumbs/<anchor>.jpg`).
+"""Build the structured Project Routing & Share API for thippeswammy.github.io.
 
-Why:
-  LinkedIn, X, Slack, and WhatsApp scrapers ignore `#hash` fragments and do not execute JS.
-  Sharing `https://thippeswammy.github.io/p/semantic-robot-perception.html` gives LinkedIn
-  that exact project's real title, summary, and real demo/architecture JPEG thumbnail, and
-  instantly opens `https://thippeswammy.github.io/?open=details#semantic-robot-perception`
-  when clicked!
+Outputs (all derived canonically from data/portfolio.json + data/github_live.json):
+  1. thippeswammy.github.io/data/projects_api.json  (Schema v1.0 machine-readable catalog)
+  2. thippeswammy.github.io/p/<id>.html             (Project Details share route with JPEG OG thumbnail -> /?open=details#<id>)
+  3. thippeswammy.github.io/s/<id>.html             (Project Showreel share route with JPEG OG thumbnail -> /showreel.html#<id>)
+  4. thippeswammy.github.io/assets/p-thumbs/<id>.jpg (LinkedIn/Slack/X-compatible JPEG thumbnails)
+
+Works uniformly for ALL visible projects—both public repos AND private projects with visibility/demo enabled
+(e.g. semantic-robot-perception, connect2park, scenecomposer)—while strictly enforcing showProject=false privacy gates.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import re
 import subprocess
 import tempfile
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image
@@ -28,7 +30,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_ROOT = ROOT.parent / "thippeswammy.github.io"
 PORTFOLIO_JSON = PORTFOLIO_ROOT / "data" / "portfolio.json"
 LIVE_JSON = PORTFOLIO_ROOT / "data" / "github_live.json"
-SHARE_DIR = PORTFOLIO_ROOT / "p"
+API_JSON = PORTFOLIO_ROOT / "data" / "projects_api.json"
+SHARE_DETAILS_DIR = PORTFOLIO_ROOT / "p"
+SHARE_SHOWREEL_DIR = PORTFOLIO_ROOT / "s"
 THUMBS_DIR = PORTFOLIO_ROOT / "assets" / "p-thumbs"
 SITE = "https://thippeswammy.github.io/"
 
@@ -55,7 +59,6 @@ def repo_from_url(url: str | None) -> str | None:
 
 
 def find_poster_source(entry: dict, live_repos: dict, allow_private_media: bool) -> str | None:
-    # 1. Live synced video/image demo poster
     candidates = []
     if entry.get("repo"):
         candidates.append(entry["repo"])
@@ -77,10 +80,8 @@ def find_poster_source(entry: dict, live_repos: dict, allow_private_media: bool)
             p = d.get("poster") or (d.get("src") if d.get("type") == "image" else None)
             if p:
                 return p
-    # 2. Static portfolio.json media
     if entry.get("media") and entry["media"].get("src"):
         return entry["media"]["src"]
-    # 3. Diagram SVG
     dg = entry.get("diagram")
     if isinstance(dg, dict) and dg.get("src"):
         return dg["src"]
@@ -90,15 +91,22 @@ def find_poster_source(entry: dict, live_repos: dict, allow_private_media: bool)
 
 
 def make_jpeg_thumb(src: str, out_jpg: Path) -> tuple[int, int] | None:
-    """Convert any local or remote poster (WebP/PNG/JPG/SVG) into a LinkedIn-safe 16:9 JPEG thumbnail."""
+    """Convert local/remote poster (WebP/PNG/JPG/SVG) into a LinkedIn-compatible JPEG thumbnail."""
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    # Reuse fresh existing thumbnail if already built to keep sync fast
+    if out_jpg.exists() and out_jpg.stat().st_size > 2000:
+        try:
+            with Image.open(out_jpg) as existing:
+                return existing.size
+        except Exception:
+            pass
+
     raw_bytes: bytes | None = None
     is_svg = src.lower().endswith(".svg")
-
     local_path = (PORTFOLIO_ROOT / src) if not src.startswith("http") else None
+
     if local_path and local_path.exists():
         if is_svg:
-            # Render SVG via headless Chrome into PNG then save JPEG
             with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
                 tmp_png = Path(tf.name)
             try:
@@ -118,10 +126,8 @@ def make_jpeg_thumb(src: str, out_jpg: Path) -> tuple[int, int] | None:
                 tmp_png.unlink(missing_ok=True)
         raw_bytes = local_path.read_bytes()
     elif src.startswith("http"):
-        # Reuse local copy if pointing to our own site
         if src.startswith(SITE):
-            rel = src[len(SITE):]
-            lp = PORTFOLIO_ROOT / rel
+            lp = PORTFOLIO_ROOT / src[len(SITE):]
             if lp.exists():
                 raw_bytes = lp.read_bytes()
         if raw_bytes is None:
@@ -138,7 +144,6 @@ def make_jpeg_thumb(src: str, out_jpg: Path) -> tuple[int, int] | None:
     try:
         with Image.open(io.BytesIO(raw_bytes)) as im:
             rgb = im.convert("RGB")
-            # Fit cleanly within 1200x675 while preserving aspect ratio (no awkward cropping)
             rgb.thumbnail((1200, 675), Image.Resampling.LANCZOS)
             rgb.save(out_jpg, format="JPEG", quality=86, optimize=True)
             return rgb.size
@@ -147,8 +152,9 @@ def make_jpeg_thumb(src: str, out_jpg: Path) -> tuple[int, int] | None:
         return None
 
 
-def build_share_page_html(
+def build_route_html(
     *,
+    mode: str,
     anchor: str,
     title: str,
     description: str,
@@ -157,19 +163,24 @@ def build_share_page_html(
     has_showreel: bool,
     owner_name: str,
 ) -> str:
-    page_url = f"{SITE}p/{anchor}.html"
-    target_rel = f"../?open=details#{anchor}"
-    showreel_rel = f"../showreel.html#{anchor}"
-    full_title = f"{title} — {owner_name}"
+    is_showreel = mode == "showreel"
+    route_prefix = "s" if is_showreel else "p"
+    page_url = f"{SITE}{route_prefix}/{anchor}.html"
+    target_rel = f"../showreel.html#{anchor}" if is_showreel else f"../?open=details#{anchor}"
+    alt_rel = f"../?open=details#{anchor}" if is_showreel else f"../showreel.html#{anchor}"
+    full_title = (f"Demo Showreel: {title} — {owner_name}") if is_showreel else (f"{title} — {owner_name}")
+    primary_lbl = "Watch Demo in Showreel ▶" if is_showreel else "Open Project Details →"
+    alt_lbl = "Open Project Details →" if is_showreel else "Watch in Showreel ▶"
+
     dim_tags = ""
     if thumb_size:
         dim_tags = (
             f'  <meta property="og:image:width" content="{thumb_size[0]}">\n'
             f'  <meta property="og:image:height" content="{thumb_size[1]}">\n'
         )
-    showreel_btn = (
-        f'      <a class="btn" href="{esc(showreel_rel)}">Watch in Showreel ▶</a>\n'
-        if has_showreel else ""
+    alt_btn = (
+        f'      <a class="btn" href="{esc(alt_rel)}">{esc(alt_lbl)}</a>\n'
+        if (is_showreel or has_showreel) else ""
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -178,7 +189,7 @@ def build_share_page_html(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(full_title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="{'video.other' if is_showreel else 'article'}">
   <meta property="og:site_name" content="{esc(owner_name)} — Portfolio">
   <meta property="og:title" content="{esc(full_title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -208,13 +219,45 @@ def build_share_page_html(
     <h1>{esc(title)}</h1>
     <p>{esc(description)}</p>
     <div class="btns">
-      <a class="btn primary" href="{esc(target_rel)}">Open Project Details →</a>
-{showreel_btn}      <a class="btn" href="../">Portfolio Home</a>
+      <a class="btn primary" href="{esc(target_rel)}">{esc(primary_lbl)}</a>
+{alt_btn}      <a class="btn" href="../">Portfolio Home</a>
     </div>
   </div>
 </body>
 </html>
 """
+
+
+def extract_external_links(raw: dict) -> dict[str, object]:
+    github = raw.get("url") if (raw.get("url") and "github.com" in str(raw.get("url"))) else None
+    pages = raw.get("page")
+    hf_links: list[str] = []
+    for l in (raw.get("links") or []) + (raw.get("extraLinks") or []):
+        u = str(l.get("url") or "")
+        if not u:
+            continue
+        if not github and "github.com/" in u:
+            github = u
+        if not pages and ".github.io/" in u:
+            pages = u
+        if "huggingface.co/" in u and u not in hf_links:
+            hf_links.append(u)
+    return {"github": github, "pages": pages, "huggingface": hf_links}
+
+
+def verify_api_integrity(api_doc: dict, hidden_ids: set[str]) -> None:
+    projects = api_doc.get("projects") or {}
+    for hid in hidden_ids:
+        assert hid not in projects, f"Privacy leak: hidden project {hid} in projects_api.json!"
+        assert not (SHARE_DETAILS_DIR / f"{hid}.html").exists(), f"Privacy leak: /p/{hid}.html exists!"
+        assert not (SHARE_SHOWREEL_DIR / f"{hid}.html").exists(), f"Privacy leak: /s/{hid}.html exists!"
+    for pid, p in projects.items():
+        assert (SHARE_DETAILS_DIR / f"{pid}.html").exists(), f"Missing /p/{pid}.html"
+        if p.get("hasShowreel"):
+            assert (SHARE_SHOWREEL_DIR / f"{pid}.html").exists(), f"Missing /s/{pid}.html"
+            assert p["links"]["shareShowreel"] == f"{SITE}s/{pid}.html"
+        assert p["links"]["shareDetails"] == f"{SITE}p/{pid}.html"
+    print(f"  [API VERIFIED] {len(projects)} projects, 0 privacy leaks, all /p & /s routes intact")
 
 
 def main() -> int:
@@ -227,53 +270,81 @@ def main() -> int:
     enabled_video_anchors = {p["anchor"] for p in discover_enabled_video_projects()}
 
     entries: list[dict] = []
+    hidden_ids: set[str] = set()
+
     for part in portfolio.get("parts", []):
+        cat = part.get("nav") or part.get("title") or part.get("id")
         for f in part.get("featured", []):
             if not is_project_visible(f):
+                hidden_ids.add(f["id"])
                 continue
             entries.append({
                 "anchor": f["id"],
                 "title": f["title"],
+                "category": cat,
                 "description": strip_html(f.get("tagline") or f.get("short") or ""),
                 "raw": f,
-                "allow_priv": bool(f.get("showDemo") is True),
+                "private": bool(f.get("private") or (f.get("status") or {}).get("kind") == "private"),
+                "showDemo": f.get("showDemo", not bool(f.get("private"))),
             })
         for g in part.get("groups", []):
             for it in g.get("items", []):
+                aid = f"repo-{slug(it['name'])}"
                 if not is_project_visible(it):
+                    hidden_ids.add(aid)
                     continue
                 entries.append({
-                    "anchor": f"repo-{slug(it['name'])}",
+                    "anchor": aid,
                     "title": it["name"],
+                    "category": cat,
                     "description": strip_html(it.get("desc") or ""),
                     "raw": it,
-                    "allow_priv": bool(it.get("showDemo") is True),
+                    "private": bool(it.get("private")),
+                    "showDemo": it.get("showDemo", not bool(it.get("private"))),
                 })
     for g in (portfolio.get("more_work") or {}).get("groups", []):
         for it in g.get("items", []):
+            aid = f"repo-{slug(it['name'])}"
             if not is_project_visible(it):
+                hidden_ids.add(aid)
                 continue
             entries.append({
-                "anchor": f"repo-{slug(it['name'])}",
+                "anchor": aid,
                 "title": it["name"],
+                "category": g.get("title") or "More work",
                 "description": strip_html(it.get("desc") or ""),
                 "raw": it,
-                "allow_priv": bool(it.get("showDemo") is True),
+                "private": bool(it.get("private")),
+                "showDemo": it.get("showDemo", not bool(it.get("private"))),
             })
 
-    SHARE_DIR.mkdir(parents=True, exist_ok=True)
+    SHARE_DETAILS_DIR.mkdir(parents=True, exist_ok=True)
+    SHARE_SHOWREEL_DIR.mkdir(parents=True, exist_ok=True)
     THUMBS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Clean stale pages for projects no longer visible (ensures zero privacy leaks)
-    keep_files = {f"{e['anchor']}.html" for e in entries}
-    for old in SHARE_DIR.glob("*.html"):
-        if old.name not in keep_files:
+    keep_p = {f"{e['anchor']}.html" for e in entries}
+    keep_s = {f"{e['anchor']}.html" for e in entries if e["anchor"] in enabled_video_anchors}
+    keep_thumbs = {f"{e['anchor']}.jpg" for e in entries}
+
+    for old in SHARE_DETAILS_DIR.glob("*.html"):
+        if old.name not in keep_p:
+            old.unlink()
+    for old in SHARE_SHOWREEL_DIR.glob("*.html"):
+        if old.name not in keep_s:
+            old.unlink()
+    for old in THUMBS_DIR.glob("*.jpg"):
+        if old.name not in keep_thumbs:
             old.unlink()
 
+    api_projects: dict[str, dict] = {}
     thumb_ok = 0
+    showreel_pages = 0
+
     for e in entries:
         anchor = e["anchor"]
-        poster_src = find_poster_source(e["raw"], live_repos, e["allow_priv"])
+        has_sr = anchor in enabled_video_anchors
+        allow_priv_media = bool(e["showDemo"] is True)
+        poster_src = find_poster_source(e["raw"], live_repos, allow_priv_media)
         thumb_url = fallback_avatar
         thumb_size = None
         if poster_src:
@@ -283,18 +354,83 @@ def main() -> int:
                 thumb_url = f"{SITE}assets/p-thumbs/{anchor}.jpg"
                 thumb_size = sz
                 thumb_ok += 1
-        page_html = build_share_page_html(
+
+        # 1. Details share route (/p/<anchor>.html)
+        p_html = build_route_html(
+            mode="details",
             anchor=anchor,
             title=e["title"],
             description=e["description"],
             thumb_url=thumb_url,
             thumb_size=thumb_size,
-            has_showreel=anchor in enabled_video_anchors,
+            has_showreel=has_sr,
             owner_name=owner_name,
         )
-        (SHARE_DIR / f"{anchor}.html").write_text(page_html, encoding="utf-8")
+        (SHARE_DETAILS_DIR / f"{anchor}.html").write_text(p_html, encoding="utf-8")
 
-    print(f"Generated {len(entries)} project share pages in {SHARE_DIR} ({thumb_ok} with real JPEG thumbnails)")
+        # 2. Showreel share route (/s/<anchor>.html) when project has an enabled demo
+        if has_sr:
+            s_html = build_route_html(
+                mode="showreel",
+                anchor=anchor,
+                title=e["title"],
+                description=e["description"],
+                thumb_url=thumb_url,
+                thumb_size=thumb_size,
+                has_showreel=True,
+                owner_name=owner_name,
+            )
+            (SHARE_SHOWREEL_DIR / f"{anchor}.html").write_text(s_html, encoding="utf-8")
+            showreel_pages += 1
+
+        ext_links = extract_external_links(e["raw"])
+        api_projects[anchor] = {
+            "id": anchor,
+            "title": e["title"],
+            "category": e["category"],
+            "summary": e["description"],
+            "visibility": {
+                "private": e["private"],
+                "showProject": True,
+                "showDemo": bool(e["showDemo"]),
+            },
+            "hasShowreel": has_sr,
+            "thumbnail": thumb_url,
+            "links": {
+                "shareDetails": f"{SITE}p/{anchor}.html",
+                "shareShowreel": f"{SITE}s/{anchor}.html" if has_sr else None,
+                "directDetails": f"{SITE}?open=details#{anchor}",
+                "directShowreel": f"{SITE}showreel.html#{anchor}" if has_sr else None,
+                "github": ext_links["github"],
+                "pages": ext_links["pages"],
+                "huggingface": ext_links["huggingface"],
+            },
+        }
+
+    api_doc = {
+        "schemaVersion": "1.0",
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "baseUrl": SITE,
+        "routes": {
+            "detailsSharePattern": f"{SITE}p/{{id}}.html",
+            "showreelSharePattern": f"{SITE}s/{{id}}.html",
+            "detailsDirectPattern": f"{SITE}?open=details#{{id}}",
+            "showreelDirectPattern": f"{SITE}showreel.html#{{id}}",
+        },
+        "counts": {
+            "total": len(api_projects),
+            "withThumbnails": thumb_ok,
+            "withShowreel": showreel_pages,
+            "privateShowcaseEnabled": sum(1 for p in api_projects.values() if p["visibility"]["private"]),
+        },
+        "projects": api_projects,
+    }
+    API_JSON.write_text(json.dumps(api_doc, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Built projects_api.json ({len(api_projects)} projects, {showreel_pages} /s/*.html showreel routes, "
+        f"{thumb_ok} JPEG thumbs, {api_doc['counts']['privateShowcaseEnabled']} private-demo-enabled)"
+    )
+    verify_api_integrity(api_doc, hidden_ids)
     return 0
 
 

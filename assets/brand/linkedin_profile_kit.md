@@ -241,9 +241,36 @@ How I built & validated it:
 - **Remove typos/noise skills:** `Hacking, OPP, Arduion Uno, java gui, java  gui, Ui, App, scalexio, argparse, Game Logic Developed, Audio Editing, Program Development, Programming`
 - **Add missing core skills:** `PyTorch, TensorRT, CUDA, ROS 2, SLAM, Visual Odometry, Sensor Fusion, LiDAR, NVIDIA Jetson, SAM2, CoTracker3, GTSAM, Open3D, ONNX, Hugging Face, Multi-Object Tracking, Semantic Segmentation, LLM Agents`
 
-## 11. Refresh OG Preview Cards
+## 11. Structured Project Share API Reference (`data/projects_api.json`)
 
-After pushing `thippeswammy.github.io`, paste these URLs into https://www.linkedin.com/post-inspector/ to refresh LinkedIn's cached 1200×630 cards:
-- `https://thippeswammy.github.io/`
-- `https://thippeswammy.github.io/showreel.html`
-- `https://thippeswammy.github.io/explorer.html`
+Use `/p/<id>.html` (Details modal + thumbnail) or `/s/<id>.html` (Showreel demo + thumbnail) for LinkedIn, CV, and external links (works for both public and private-demo-enabled projects):
+
+| Project | Visibility | Details Share URL (`/p/`) | Showreel Share URL (`/s/`) |
+|---|---|---|---|
+| AutoSegmentor: Video-to-Dataset Auto-Labeling | Public | https://thippeswammy.github.io/p/autosegmentor.html | https://thippeswammy.github.io/s/autosegmentor.html |
+| Drivable-Region & Object Perception for Indian Roads | Public | https://thippeswammy.github.io/p/adas-indian-roads.html | https://thippeswammy.github.io/s/adas-indian-roads.html |
+| LaneLinesDetection | Public | https://thippeswammy.github.io/p/repo-lanelinesdetection.html | https://thippeswammy.github.io/s/repo-lanelinesdetection.html |
+| ImageProcessingCourse | Public | https://thippeswammy.github.io/p/repo-imageprocessingcourse.html | — |
+| ZED2i | Public | https://thippeswammy.github.io/p/repo-zed2i.html | https://thippeswammy.github.io/s/repo-zed2i.html |
+| FaceRecognition | Public | https://thippeswammy.github.io/p/repo-facerecognition.html | https://thippeswammy.github.io/s/repo-facerecognition.html |
+| Deep-Learning-Specialization | Public | https://thippeswammy.github.io/p/repo-deep-learning-specialization.html | — |
+| SceneComposer | Private (demo) | https://thippeswammy.github.io/p/repo-scenecomposer.html | — |
+| Vision-Based Odometry: Comparative Analysis (IEEE DISCOVER 2026) | Public | https://thippeswammy.github.io/p/vo-benchmark.html | — |
+| Semantic Robot Perception: Camera–LiDAR Fusion & Semantic Mapping | Private (demo) | https://thippeswammy.github.io/p/semantic-robot-perception.html | https://thippeswammy.github.io/s/semantic-robot-perception.html |
+| GITAM-Campus-AV | Public | https://thippeswammy.github.io/p/repo-gitam-campus-av.html | https://thippeswammy.github.io/s/repo-gitam-campus-av.html |
+| DROID_slam | Public | https://thippeswammy.github.io/p/repo-droid-slam.html | https://thippeswammy.github.io/s/repo-droid-slam.html |
+| ORB_SLAM3 | Public | https://thippeswammy.github.io/p/repo-orb-slam3.html | https://thippeswammy.github.io/s/repo-orb-slam3.html |
+| rtab_ws | Public | https://thippeswammy.github.io/p/repo-rtab-ws.html | https://thippeswammy.github.io/s/repo-rtab-ws.html |
+| diffbot-nav2 | Public | https://thippeswammy.github.io/p/repo-diffbot-nav2.html | https://thippeswammy.github.io/s/repo-diffbot-nav2.html |
+| LaneMappingTool | Public | https://thippeswammy.github.io/p/repo-lanemappingtool.html | https://thippeswammy.github.io/s/repo-lanemappingtool.html |
+| sdf_to_nav_mesh | Public | https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html | — |
+| Carla | Public | https://thippeswammy.github.io/p/repo-carla.html | https://thippeswammy.github.io/s/repo-carla.html |
+| ros2_learning | Public | https://thippeswammy.github.io/p/repo-ros2-learning.html | — |
+| MBD-dSPACE | Public | https://thippeswammy.github.io/p/repo-mbd-dspace.html | https://thippeswammy.github.io/s/repo-mbd-dspace.html |
+| Arduino | Public | https://thippeswammy.github.io/p/repo-arduino.html | https://thippeswammy.github.io/s/repo-arduino.html |
+| EceProject | Public | https://thippeswammy.github.io/p/repo-eceproject.html | — |
+| JarvisControlSystem | Public | https://thippeswammy.github.io/p/repo-jarviscontrolsystem.html | — |
+| connect2park | Private (demo) | https://thippeswammy.github.io/p/repo-connect2park.html | — |
+| SpeechCalculator | Public | https://thippeswammy.github.io/p/repo-speechcalculator.html | https://thippeswammy.github.io/s/repo-speechcalculator.html |
+| AR-Cube-Drop | Public | https://thippeswammy.github.io/p/repo-ar-cube-drop.html | — |
+| Early Java projects (~20) | Public | https://thippeswammy.github.io/p/repo-early-java-projects-20.html | https://thippeswammy.github.io/s/repo-early-java-projects-20.html |

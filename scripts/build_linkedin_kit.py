@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_ROOT = ROOT.parent / "thippeswammy.github.io"
 PORTFOLIO_JSON = PORTFOLIO_ROOT / "data" / "portfolio.json"
 OVERRIDES_JSON = PORTFOLIO_ROOT / "data" / "platform_overrides.json"
+PROJECTS_API_JSON = PORTFOLIO_ROOT / "data" / "projects_api.json"
 OUT_MD = ROOT / "assets" / "brand" / "linkedin_profile_kit.md"
 
 
@@ -175,12 +176,19 @@ def build_kit_markdown(portfolio: dict, overrides: dict, tables: dict[str, list[
         "- **Languages section:** Remove `Java`; add your spoken languages (e.g., English, Kannada, Hindi).",
         f"- **Remove typos/noise skills:** `{', '.join(li.get('skills_to_remove', []))}`",
         f"- **Add missing core skills:** `{', '.join(li.get('skills_to_add', []))}`\n",
-        "## 11. Refresh OG Preview Cards\n",
-        "After pushing `thippeswammy.github.io`, paste these URLs into https://www.linkedin.com/post-inspector/ to refresh LinkedIn's cached 1200×630 cards:",
-        "- `https://thippeswammy.github.io/`",
-        "- `https://thippeswammy.github.io/showreel.html`",
-        "- `https://thippeswammy.github.io/explorer.html`\n",
+        "## 11. Structured Project Share API Reference (`data/projects_api.json`)\n",
+        "Use `/p/<id>.html` (Details modal + thumbnail) or `/s/<id>.html` (Showreel demo + thumbnail) for LinkedIn, CV, and external links (works for both public and private-demo-enabled projects):\n",
+        "| Project | Visibility | Details Share URL (`/p/`) | Showreel Share URL (`/s/`) |",
+        "|---|---|---|---|",
     ])
+    if PROJECTS_API_JSON.exists():
+        api_doc = json.loads(PROJECTS_API_JSON.read_text(encoding="utf-8"))
+        for pid, p in (api_doc.get("projects") or {}).items():
+            vis = "Private (demo)" if p["visibility"]["private"] else "Public"
+            p_url = p["links"]["shareDetails"]
+            s_url = p["links"].get("shareShowreel") or "—"
+            lines.append(f"| {p['title']} | {vis} | {p_url} | {s_url} |")
+    lines.append("")
     return "\n".join(lines)
 
 
