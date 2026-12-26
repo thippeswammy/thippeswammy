@@ -13,7 +13,7 @@
   <a href="https://thippeswammy.github.io/showreel.html"><img src="https://img.shields.io/badge/Showreel-Watch%20Live-f97316?style=flat-square" alt="Showreel"></a>
   <a href="https://thippeswammy.github.io/assets/THIPPESWAMY_KS_CV.pdf"><img src="https://img.shields.io/badge/Resume-Download%20PDF-fb7185?style=flat-square" alt="Resume"></a>
   <a href="https://huggingface.co/Thippeswammy"><img src="https://img.shields.io/badge/Hugging%20Face-Thippeswammy-ffd21e?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face"></a>
-  <a href="https://www.linkedin.com/in/thippeswamy-k-s-448019260/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K%20S-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/thippeswamy-ks/"><img src="https://img.shields.io/badge/LinkedIn-Thippeswamy%20K%20S-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:thippeswamy636408@gmail.com"><img src="https://img.shields.io/badge/Email-thippeswamy636408%40gmail.com-0b0e1e?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 

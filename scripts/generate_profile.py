@@ -351,7 +351,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
     acc_cycle = [str(preset["primary"]), str(preset["secondary"]), str(preset["tertiary"])]
 
     prof = (portfolio or {}).get("profile") or {}
-    linkedin = prof.get("linkedin", "https://www.linkedin.com/in/thippeswamy-k-s-448019260/")
+    linkedin = prof.get("linkedin", "https://www.linkedin.com/in/thippeswamy-ks/")
     huggingface = prof.get("huggingface", "https://huggingface.co/Thippeswammy")
     email = prof.get("email", "thippeswamy636408@gmail.com")
     resume = SITE + prof.get("resume", "assets/THIPPESWAMY_KS_CV.pdf")
