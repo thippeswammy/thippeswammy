@@ -115,7 +115,7 @@ Introduces the Custom GITAM Dataset, a campus-scale visual odometry benchmark re
 
 ### Vision-Based Odometry Benchmark & GITAM-Campus-AV Dataset (IEEE DISCOVER 2026) (`May 2025 – Dec 2025`)
 - **Associated with:** `GITAM Deemed University`
-- **Links:** https://ieeexplore.ieee.org/abstract/document/11766505/ · https://github.com/thippeswammy/Comparative-Visual-Odometry · https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV · https://thippeswammy.github.io/?open=details#vo-benchmark
+- **Links:** https://thippeswammy.github.io/p/vo-benchmark.html · https://thippeswammy.github.io/s/repo-gitam-campus-av.html · https://ieeexplore.ieee.org/abstract/document/11766505/ · https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV
 - **Skills:** `Visual Odometry, SLAM, NVIDIA Jetson, ROS 2, C++, Python (Programming Language), Hugging Face`
 ```text
 Most visual odometry papers evaluate on clean desktop GPUs and standard benchmarks, so I wanted to answer a practical question: which monocular VO paradigm actually holds up on an embedded Jetson Xavier NX driving through a real Indian campus?
@@ -130,7 +130,7 @@ Key finding:
 
 ### InfraStructer: Single-Camera Road-Infrastructure Audit Engine (C++17 / TensorRT) (`Jun 2025 – Present`)
 - **Associated with:** `Independent`
-- **Links:** https://thippeswammy.github.io/?open=details#infrastructer · https://huggingface.co/Thippeswammy/InfratrackAdas
+- **Links:** https://huggingface.co/Thippeswammy/InfratrackAdas
 - **Skills:** `C++, TensorRT, PyTorch, CUDA, Visual Odometry, GTSAM, Multi-Object Tracking, Computer Vision`
 ```text
 I challenged myself to build a road-infrastructure auditing system that needs no LiDAR and no RTK-GNSS—just ordinary dashcam or phone footage plus phone GPS—yet can still verify traffic signs reliably against OpenStreetMap.
@@ -143,7 +143,7 @@ How I approached & engineered it:
 
 ### Semantic Robot Perception: Zero-Shot YOLO-World & Camera–LiDAR 3D Fusion (ROS 2) (`Jan 2025 – May 2025`)
 - **Associated with:** `Independent`
-- **Links:** https://thippeswammy.github.io/?open=details#semantic-robot-perception
+- **Links:** https://thippeswammy.github.io/p/semantic-robot-perception.html · https://thippeswammy.github.io/s/semantic-robot-perception.html
 - **Skills:** `ROS 2, Sensor Fusion, LiDAR, Computer Vision, SLAM, Python (Programming Language)`
 ```text
 Hard-coded detector classes break the moment a mobile robot enters a new warehouse or room. I designed a modular 4-package ROS 2 Humble stack so a robot can detect arbitrary text-prompted targets zero-shot and pin them accurately into a persistent 3D map.
@@ -156,7 +156,7 @@ How I built it:
 
 ### Edge Visual & LiDAR-Visual SLAM Suite (DROID-SLAM Jetson, ORB-SLAM3 ROS 2, RTAB-Map SuperPoint/SuperGlue) (`Jan 2025 – Oct 2025`)
 - **Associated with:** `GITAM Deemed University`
-- **Links:** https://github.com/thippeswammy/DROID_slam · https://github.com/thippeswammy/ORB_SLAM3 · https://github.com/thippeswammy/rtab_ws · https://thippeswammy.github.io/?open=details#repo-droid-slam
+- **Links:** https://thippeswammy.github.io/p/repo-droid-slam.html · https://thippeswammy.github.io/s/repo-orb-slam3.html · https://thippeswammy.github.io/s/repo-rtab-ws.html
 - **Skills:** `SLAM, CUDA, NVIDIA Jetson, ROS 2, C++, PyTorch, LiDAR, OpenCV`
 ```text
 Getting modern SLAM pipelines to compile and run cleanly on real robots and ARM64 edge hardware is rarely plug-and-play. I built and hardened three complementary SLAM stacks to benchmark classical, learned-feature, and dense deep SLAM end to end.
@@ -169,7 +169,7 @@ What I engineered:
 
 ### LaneLinesDetection: Classical OpenCV to Temporally Stabilized HybridNets ONNX (`Jun 2024 – Dec 2024`)
 - **Associated with:** `GITAM Deemed University`
-- **Links:** https://github.com/thippeswammy/LaneLinesDetection · https://thippeswammy.github.io/LaneLinesDetection/
+- **Links:** https://thippeswammy.github.io/p/repo-lanelinesdetection.html · https://thippeswammy.github.io/s/repo-lanelinesdetection.html
 - **Skills:** `Computer Vision, ONNX, OpenCV, Deep Learning, Python (Programming Language), Autonomous Vehicles`
 ```text
 Instead of jumping straight to a black-box model, I structured this project as a 4-stage progression—from classical Canny/Hough and bird's-eye-view polynomial fitting, through U-Net ONNX road segmentation, to a custom temporally stabilized HybridNets ONNX pipeline.
@@ -181,7 +181,7 @@ What I added on top of raw neural masks:
 
 ### 3D Uneven-Terrain Robot Navigation (sdf_to_nav_mesh & 3d_Mesh_robot) (`Aug 2025 – Nov 2025`)
 - **Associated with:** `Independent`
-- **Links:** https://github.com/thippeswammy/sdf_to_nav_mesh · https://thippeswammy.github.io/sdf_to_nav_mesh/
+- **Links:** https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html
 - **Skills:** `ROS 2, SLAM, C++, Python (Programming Language), LiDAR, Autonomous Vehicles`
 ```text
 Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I built a ROS 2 Humble geometry compiler that converts Gazebo .sdf/.world scenes directly into manifold-cleaned navigation meshes (.ply, .dae, and LVR2 HDF5 .h5 encoding normals, roughness, and steepness) and paired it with Move Base Flex, mesh_navigation, GPU CuPy elevation mapping, and lidarslam_ros2.
@@ -191,7 +191,7 @@ Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I b
 
 ### AutoSegmentor → `AutoSegmentor: SAM2 + CoTracker3 Video-to-Dataset Auto-Labeling (PyPI)`
 - **Dates:** `Oct 2024 – Present`
-- **Links:** https://github.com/thippeswammy/AutoSegmentor · https://pypi.org/project/autosegmentor/ · https://thippeswammy.github.io/AutoSegmentor/
+- **Links:** https://thippeswammy.github.io/p/autosegmentor.html · https://thippeswammy.github.io/s/autosegmentor.html · https://pypi.org/project/autosegmentor/
 - **Skills:** `SAM2, CoTracker3, PyTorch, YOLO, Computer Vision, Data Labeling, OpenCV, Python (Programming Language)`
 ```text
 Manual video labeling was slowing down every perception experiment I ran—so I built AutoSegmentor to turn a few clicks on one frame into complete detection, instance segmentation, and pose datasets for an entire video.
@@ -204,7 +204,7 @@ How I evolved & engineered it (v3.x on PyPI):
 
 ### Jarvis Control System → `JarvisControlSystem: Multi-Modal OODA & MCP Windows Desktop AI Agent`
 - **Dates:** `Apr 2021 – Present`
-- **Links:** https://github.com/thippeswammy/JarvisControlSystem · https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem
+- **Links:** https://thippeswammy.github.io/p/repo-jarviscontrolsystem.html
 - **Skills:** `Python (Programming Language), LLM Agents, OpenCV, Speech Recognition, Windows Automation, Object-Oriented Programming (OOP)`
 ```text
 What began as my early Python voice/gesture automation experiment grew into an autonomous Windows desktop AI agent designed around reliability rather than brittle screen-coordinate scripts.
@@ -216,7 +216,7 @@ How I re-architected it:
 ```
 
 ### Drivable Region Detection for Autonomous Driving → `Drivable Region Detection for Autonomous Driving`
-- **Links:** https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle · https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/ · https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg · https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset
+- **Links:** https://thippeswammy.github.io/p/adas-indian-roads.html · https://thippeswammy.github.io/s/adas-indian-roads.html · https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg · https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset
 - **Skills:** `YOLOv8, Semantic Segmentation, Computer Vision, Deep Learning, OpenCV, Hugging Face`
 ```text
 Unstructured Indian roads rarely have clean lane markings, so I focused on teaching an autonomous vehicle to directly segment drivable free space and traffic objects in real time.
