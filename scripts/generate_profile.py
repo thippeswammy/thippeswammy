@@ -352,6 +352,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
 
     prof = (portfolio or {}).get("profile") or {}
     linkedin = prof.get("linkedin", "https://www.linkedin.com/in/thippeswamy-k-s-448019260/")
+    huggingface = prof.get("huggingface", "https://huggingface.co/Thippeswammy")
     email = prof.get("email", "thippeswamy636408@gmail.com")
     resume = SITE + prof.get("resume", "assets/THIPPESWAMY_KS_CV.pdf")
 
@@ -390,6 +391,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         "  " + action_badge("Portfolio", "thippeswammy.github.io", acc_cycle[0], SITE),
         "  " + action_badge("Showreel", "Watch Live", acc_cycle[2], SHOWREEL_URL),
         "  " + action_badge("Resume", "Download PDF", acc_cycle[1], resume),
+        "  " + action_badge("Hugging Face", "Thippeswammy", "ffd21e", huggingface, "huggingface"),
         "  " + action_badge("LinkedIn", "Thippeswamy K.S.", "0a66c2", linkedin, "linkedin"),
         "  " + action_badge("Email", email, "0b0e1e", f"mailto:{email}", "gmail"),
         "</p>\n",
@@ -454,7 +456,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         picture_tag("stack", "Defined 5-layer tech stack across Languages, CV/ML, Robotics/3D, Acceleration/Sensors, and Software/Apps", f"{SITE}#skills"),
         "</p>\n",
         "### Research & Portfolio\n",
-        f"> **Publication:** [*Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms*]({SITE}#publication) — **2026 IEEE DISCOVER** · [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11766505/) · [Paper Codebase](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [GITAM-Campus-AV Dataset](https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV)\n",
+        f"> **Publication:** [*Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms*]({SITE}#publication) — **2026 IEEE DISCOVER** · [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11766505/) · [Paper Codebase](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [GITAM-Campus-AV Dataset](https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV) · [Hugging Face Dataset](https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV)\n",
         "<details>",
         "<summary><b>Explore full portfolio sections &amp; standalone project pages</b></summary>\n",
         f"- **Portfolio Sections:** [Interactive Showreel]({SHOWREEL_URL}) · [CV &amp; ML]({SITE}#cv-ml) · [Robotics]({SITE}#robotics) · [Experience]({SITE}#experience) · [More Work]({SITE}#more-work) · [GitHub Activity Hub]({SITE}#activity) · [Every Repository Explorer]({SITE}explorer.html)",
