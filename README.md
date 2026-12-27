@@ -95,7 +95,7 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-rtab-ws">RTAB-Map</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-rtab-ws">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-diffbot-nav2"><img src="https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp" alt="diffbot-nav2" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-diffbot-nav2"><img src="https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_gazebo_simulation.poster.webp" alt="diffbot-nav2" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-diffbot-nav2">diffbot-nav2</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-diffbot-nav2">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
@@ -113,7 +113,7 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace">MBD-dSPACE</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-mbd-dspace">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.poster.webp" alt="Arduino" width="100%"></a><br>
+        <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_object_counter.poster.webp" alt="Arduino" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-arduino">Arduino</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-arduino">Watch ▶</a></sub>
       </td>
     </tr>
@@ -123,10 +123,13 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-speechcalculator">SpeechCalculator</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-speechcalculator">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
+        <a href="https://thippeswammy.github.io/?open=details#repo-3d-car-racing-game"><img src="https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.poster.webp" alt="3D-Car-racing-game" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-3d-car-racing-game">3D-Car-racing-game</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-3d-car-racing-game">Watch ▶</a></sub>
+      </td>
+      <td width="33%" align="center" valign="top">
         <a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20"><img src="https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_gameplay.poster.webp" alt="Early Java projects (~20)" width="100%"></a><br>
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-early-java-projects-20">Java Arcade (~20)</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-early-java-projects-20">Watch ▶</a></sub>
       </td>
-      <td width="33%"></td>
     </tr>
   </table>
 
@@ -139,7 +142,7 @@ I care most about software that holds up outside clean benchmarks: training perc
 - **Computer Vision & Machine Learning** — Object detection, drivable-road and instance segmentation, multi-object tracking with appearance re-ID, monocular depth estimation, open-vocabulary detection (`YOLO-World`), and synthetic/auto-labeled data pipelines built for real-world traffic and indoor scenes ([Indian Road ADAS](https://thippeswammy.github.io/?open=details#adas-indian-roads), [LaneLinesDetection](https://thippeswammy.github.io/?open=details#repo-lanelinesdetection), [SceneComposer](https://thippeswammy.github.io/?open=details#repo-scenecomposer), [ZED 2i Stereo](https://thippeswammy.github.io/?open=details#repo-zed2i)).
 - **Robotics Software, 3D Perception & SLAM** — Writing modular **ROS 2** stacks, classical and deep monocular/stereo/RGB-D & LiDAR-visual SLAM (`ORB-SLAM3`, `DROID-SLAM`, `RTAB-Map + SuperPoint/SuperGlue`), pose-graph optimization (`GTSAM`), camera–LiDAR TF2 fusion, and 3D uneven-terrain navigation ([Semantic Robot Perception](https://thippeswammy.github.io/?open=details#semantic-robot-perception), [IEEE VO Benchmark](https://thippeswammy.github.io/?open=details#vo-benchmark), [DROID-SLAM](https://thippeswammy.github.io/?open=details#repo-droid-slam), [ORB-SLAM3](https://thippeswammy.github.io/?open=details#repo-orb-slam3), [RTAB-Map](https://thippeswammy.github.io/?open=details#repo-rtab-ws), [3D Mesh Nav](https://thippeswammy.github.io/?open=details#repo-sdf-to-nav-mesh)).
 - **High-Performance Systems & Real-Time Deployment** — Bridging research code and production speed: converting Python/ROS prototypes into multi-threaded **C++17, LibTorch, ONNX, CUDA, and TensorRT FP16** pipelines profiled on laptops and ARM64 NVIDIA Jetson hardware, backed by reproducible multi-dataset evaluation harnesses.
-- **Developer Tools, Apps & AI Software** — I love building practical software around ML and robotics, not just models: a PyPI SAM2 + CoTracker3 video auto-labeling desktop app ([AutoSegmentor](https://thippeswammy.github.io/?open=details#autosegmentor)), a React + Flask B-spline lane-graph editor ([LaneMappingTool](https://thippeswammy.github.io/?open=details#repo-lanemappingtool)), a pure C11 zero-ROS dataset API & web viewer ([GITAM-Campus-AV](https://thippeswammy.github.io/?open=details#repo-gitam-campus-av)), a Kotlin Android synchronized camera/IMU/GNSS recorder ([phone-sensor-recorder](https://github.com/thippeswammy/phone-sensor-recorder)), a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem](https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem)), and automotive simulation/HIL workflows ([MBD-dSPACE](https://thippeswammy.github.io/?open=details#repo-mbd-dspace)).
+- **Developer Tools, Apps & AI Software** — I love building practical software around ML and robotics, not just models: a PyPI SAM2 + CoTracker3 video auto-labeling desktop app ([AutoSegmentor](https://thippeswammy.github.io/?open=details#autosegmentor)), a React + Flask B-spline lane-graph editor ([LaneMappingTool](https://thippeswammy.github.io/?open=details#repo-lanemappingtool)), a pure C11 zero-ROS dataset API & web viewer ([GITAM-Campus-AV](https://thippeswammy.github.io/?open=details#repo-gitam-campus-av)), a Kotlin Android synchronized camera/IMU/GNSS recorder, a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem](https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem)), and automotive simulation/HIL workflows ([MBD-dSPACE](https://thippeswammy.github.io/?open=details#repo-mbd-dspace)).
 
 ### Tech Stack
 
@@ -160,7 +163,7 @@ I care most about software that holds up outside clean benchmarks: training perc
 <details>
 <summary><b>Explore full portfolio sections &amp; standalone project pages</b></summary>
 
-- **Portfolio Sections:** [Interactive Showreel](https://thippeswammy.github.io/showreel.html) · [CV &amp; ML](https://thippeswammy.github.io/#cv-ml) · [Robotics](https://thippeswammy.github.io/#robotics) · [Experience](https://thippeswammy.github.io/#experience) · [More Work](https://thippeswammy.github.io/#more-work) · [GitHub Activity Hub](https://thippeswammy.github.io/#activity) · [Every Repository Explorer](https://thippeswammy.github.io/explorer.html)
+- **Portfolio Sections:** [Interactive Showreel](https://thippeswammy.github.io/showreel.html) · [CV &amp; ML](https://thippeswammy.github.io/#cv-ml) · [Robotics](https://thippeswammy.github.io/#robotics) · [Publication](https://thippeswammy.github.io/#publication) · [More Work](https://thippeswammy.github.io/#more-work) · [Hugging Face Hub](https://thippeswammy.github.io/#huggingface) · [Experience](https://thippeswammy.github.io/#experience) · [GitHub Activity Hub](https://thippeswammy.github.io/#activity)
 - **CV & ML:** [LaneLinesDetection](https://thippeswammy.github.io/LaneLinesDetection/) · [FaceRecognition](https://thippeswammy.github.io/FaceRecognition/)
 - **Robotics:** [diffbot-nav2](https://thippeswammy.github.io/diffbot-nav2/) · [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [skidbot-mesh-nav](https://thippeswammy.github.io/skidbot-mesh-nav/)
 - **More work:** [Arduino](https://thippeswammy.github.io/Arduino/) · [EceProject](https://thippeswammy.github.io/EceProject/)
