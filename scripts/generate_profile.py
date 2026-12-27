@@ -459,7 +459,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         f"> **Publication:** [*Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms*]({SITE}#publication) — **2026 IEEE DISCOVER** · [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11766505/) · [Paper Codebase](https://github.com/thippeswammy/Comparative-Visual-Odometry) · [GITAM-Campus-AV Dataset](https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV) · [Hugging Face Dataset](https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV)\n",
         "<details>",
         "<summary><b>Explore full portfolio sections &amp; standalone project pages</b></summary>\n",
-        f"- **Portfolio Sections:** [Interactive Showreel]({SHOWREEL_URL}) · [CV &amp; ML]({SITE}#cv-ml) · [Robotics]({SITE}#robotics) · [Experience]({SITE}#experience) · [More Work]({SITE}#more-work) · [GitHub Activity Hub]({SITE}#activity) · [Every Repository Explorer]({SITE}explorer.html)",
+        f"- **Portfolio Sections:** [Interactive Showreel]({SHOWREEL_URL}) · [CV &amp; ML]({SITE}#cv-ml) · [Robotics]({SITE}#robotics) · [Publication]({SITE}#publication) · [More Work]({SITE}#more-work) · [Hugging Face Hub]({SITE}#huggingface) · [Experience]({SITE}#experience) · [GitHub Activity Hub]({SITE}#activity)",
     ]
     if pages_md:
         out.append(pages_md)
