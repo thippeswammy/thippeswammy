@@ -129,6 +129,28 @@ def discover_enabled_video_projects() -> list[dict]:
             "crop": ov.get("crop", ""),
         })
 
+    def extract_item_repos(it: dict) -> list[str]:
+        out: list[str] = []
+        url = str(it.get("url") or "")
+        m = re.search(r"github\.com/([^/?#]+)/([^/?#]+)", url)
+        if m:
+            out.append(m.group(2) if m.group(1) == "thippeswammy" else f"{m.group(1)}/{m.group(2)}")
+        if it.get("repo"):
+            out.append(it["repo"])
+        elif it.get("name") and " " not in it["name"]:
+            out.append(it["name"])
+        for a in it.get("also", []):
+            if not is_project_visible(a):
+                continue
+            au = str(a.get("url") or "")
+            am = re.search(r"github\.com/([^/?#]+)/([^/?#]+)", au)
+            if am:
+                out.append(am.group(2) if am.group(1) == "thippeswammy" else f"{am.group(1)}/{am.group(2)}")
+            elif a.get("repo"):
+                out.append(a["repo"])
+        out.extend(it.get("mediaRepos", []))
+        return [r for r in out if r]
+
     for part in pf.get("parts", []):
         nav = part.get("nav", "Projects")
         for f in part.get("featured", []):
@@ -140,16 +162,14 @@ def discover_enabled_video_projects() -> list[dict]:
             for it in g.get("items", []):
                 if not is_project_visible(it):
                     continue
-                rks = [it.get("repo") or it.get("name")] + it.get("mediaRepos", [])
-                register("repo-" + slug(it["name"]), it["name"], nav, it, rks, "group")
+                register("repo-" + slug(it["name"]), it["name"], nav, it, extract_item_repos(it), "group")
 
     for g in (pf.get("more_work") or {}).get("groups", []):
         gtitle = g.get("title", "More Work")
         for it in g.get("items", []):
             if not is_project_visible(it):
                 continue
-            rks = [it.get("repo") or it.get("name")] + it.get("mediaRepos", [])
-            register("repo-" + slug(it["name"]), it["name"], gtitle, it, rks, "more")
+            register("repo-" + slug(it["name"]), it["name"], gtitle, it, extract_item_repos(it), "more")
 
     # Assign 1-based global index matching portfolio order
     for idx, p in enumerate(projects, 1):

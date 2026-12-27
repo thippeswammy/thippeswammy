@@ -274,9 +274,35 @@ def sync_unified_static_space(space_id: str, token: str, apply_changes: bool) ->
             print(f"  ERROR creating space: {res_c}", file=sys.stderr)
             return
 
-    # Stage ONLY clean public portfolio files (strictly excluding private media/, temp/, .git/, script/)
-    public_files = ["index.html", "showreel.html", "explorer.html", "sw.js", ".nojekyll"]
+    # Stage ONLY clean public portfolio files + explicitly opted-in private showcase media (strictly excluding platform_overrides.json, explorer.html, temp/, .git/, script/)
+    public_files = ["index.html", "showreel.html", "sw.js", ".nojekyll"]
     public_dirs = ["assets", "data", "f", "p", "s"]
+    portfolio = json.loads(PORTFOLIO_JSON.read_text(encoding="utf-8"))
+    opted_in_private_slugs: set[str] = set()
+
+    def _scan_opted_in(obj: dict):
+        if not obj or obj.get("showProject") is False or obj.get("hidden") is True:
+            return
+        vis = obj.get("visibility")
+        if isinstance(vis, dict) and vis.get("showProject") is False:
+            return
+        sd = vis.get("showDemo") if (isinstance(vis, dict) and isinstance(vis.get("showDemo"), bool)) else obj.get("showDemo")
+        is_priv = bool(obj.get("private") or (isinstance(obj.get("status"), dict) and obj["status"].get("kind") == "private"))
+        if is_priv and sd is True:
+            rk = obj.get("repo") or obj.get("name")
+            if rk:
+                opted_in_private_slugs.add(rk.replace("/", "__"))
+
+    for part in portfolio.get("parts", []):
+        for f in part.get("featured", []):
+            _scan_opted_in(f)
+        for g in part.get("groups", []):
+            for it in g.get("items", []):
+                _scan_opted_in(it)
+    for g in (portfolio.get("more_work") or {}).get("groups", []):
+        for it in g.get("items", []):
+            _scan_opted_in(it)
+
     with tempfile.TemporaryDirectory() as td:
         stage = Path(td)
         (stage / "README.md").write_text(build_space_readme(), encoding="utf-8")
@@ -287,7 +313,28 @@ def sync_unified_static_space(space_id: str, token: str, apply_changes: bool) ->
         for dn in public_dirs:
             src_d = PORTFOLIO_ROOT / dn
             if src_d.exists():
-                shutil.copytree(src_d, stage / dn, ignore=shutil.ignore_patterns(".DS_Store", "*.tmp"))
+                shutil.copytree(src_d, stage / dn, ignore=shutil.ignore_patterns(".DS_Store", "*.tmp", "platform_overrides.json"))
+        # Mirror explicitly opted-in private showcase media (e.g. semantic-robot-perception) so HF Space has zero 404s
+        for pslug in sorted(opted_in_private_slugs):
+            src_m = PORTFOLIO_ROOT / "media" / "private" / pslug
+            if src_m.exists():
+                dst_m = stage / "media" / "private" / pslug
+                dst_m.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src_m, dst_m, ignore=shutil.ignore_patterns(".DS_Store", "*.tmp"))
+                print(f"  Staged opted-in private media for HF Space: media/private/{pslug}")
+        # Verify zero broken relative media references in staged data/github_live.json
+        staged_live = stage / "data" / "github_live.json"
+        if staged_live.exists():
+            live_doc = json.loads(staged_live.read_text(encoding="utf-8"))
+            missing_media = []
+            for rk, rv in (live_doc.get("repos") or {}).items():
+                for d in rv.get("demos") or []:
+                    for mk in ("src", "poster", "fullUrl"):
+                        mv = d.get(mk) or ""
+                        if mv and not mv.startswith(("http://", "https://")) and not (stage / mv).exists():
+                            missing_media.append((rk, mk, mv))
+            if missing_media:
+                raise RuntimeError(f"Aborted HF Space upload — missing staged relative media: {missing_media}")
         p = subprocess.run(
             [
                 "hf", "upload", space_id, str(stage), ".",
