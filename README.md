@@ -113,8 +113,8 @@ I care most about software that holds up outside clean benchmarks: training perc
         <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-mbd-dspace">MBD-dSPACE</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-mbd-dspace">Watch ▶</a></sub>
       </td>
       <td width="33%" align="center" valign="top">
-        <a href="https://thippeswammy.github.io/?open=details#repo-arduino"><img src="https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_object_counter.poster.webp" alt="Arduino" width="100%"></a><br>
-        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-arduino">Arduino</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-arduino">Watch ▶</a></sub>
+        <a href="https://thippeswammy.github.io/?open=details#repo-embedded-electronics"><img src="https://raw.githubusercontent.com/thippeswammy/Embedded-Electronics/master/assets/portfolio/object_entry_exit_tracker.poster.webp" alt="Embedded-Electronics" width="100%"></a><br>
+        <sub><b><a href="https://thippeswammy.github.io/?open=details#repo-embedded-electronics">Embedded-Electronics</a></b> · <a href="https://thippeswammy.github.io/showreel.html#repo-embedded-electronics">Watch ▶</a></sub>
       </td>
     </tr>
     <tr>
@@ -166,7 +166,7 @@ I care most about software that holds up outside clean benchmarks: training perc
 - **Portfolio Sections:** [Interactive Showreel](https://thippeswammy.github.io/showreel.html) · [CV &amp; ML](https://thippeswammy.github.io/#cv-ml) · [Robotics](https://thippeswammy.github.io/#robotics) · [Publication](https://thippeswammy.github.io/#publication) · [More Work](https://thippeswammy.github.io/#more-work) · [Hugging Face Hub](https://thippeswammy.github.io/#huggingface) · [Experience](https://thippeswammy.github.io/#experience) · [GitHub Activity Hub](https://thippeswammy.github.io/#activity)
 - **CV & ML:** [LaneLinesDetection](https://thippeswammy.github.io/LaneLinesDetection/) · [FaceRecognition](https://thippeswammy.github.io/FaceRecognition/)
 - **Robotics:** [diffbot-nav2](https://thippeswammy.github.io/diffbot-nav2/) · [LaneMappingTool](https://thippeswammy.github.io/LaneMappingTool/) · [sdf_to_nav_mesh](https://thippeswammy.github.io/sdf_to_nav_mesh/) · [skidbot-mesh-nav](https://thippeswammy.github.io/skidbot-mesh-nav/)
-- **More work:** [Arduino](https://thippeswammy.github.io/Arduino/) · [EceProject](https://thippeswammy.github.io/EceProject/)
+- **More work:** [Embedded-Electronics](https://thippeswammy.github.io/Embedded-Electronics/)
 
 </details>
 
