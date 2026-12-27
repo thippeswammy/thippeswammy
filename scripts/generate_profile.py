@@ -446,7 +446,7 @@ def build_readme(theme_name: str, projects: list[dict], portfolio: dict | None) 
         + detail_url("repo-lanemappingtool")
         + ")), a pure C11 zero-ROS dataset API & web viewer ([GITAM-Campus-AV]("
         + detail_url("repo-gitam-campus-av")
-        + ")), a Kotlin Android synchronized camera/IMU/GNSS recorder ([phone-sensor-recorder](https://github.com/thippeswammy/phone-sensor-recorder)), a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem]("
+        + ")), a Kotlin Android synchronized camera/IMU/GNSS recorder, a multi-modal OODA/MCP desktop AI agent ([JarvisControlSystem]("
         + detail_url("repo-jarviscontrolsystem")
         + ")), and automotive simulation/HIL workflows ([MBD-dSPACE]("
         + detail_url("repo-mbd-dspace")
